@@ -1,64 +1,49 @@
 <!DOCTYPE html>
 <html lang="si" class="dark">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KAPUTI | අපේ සෙට් එකේ පිස්සු වැඩවල නිල වෙබ් අඩවිය</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0c0f">
+  <title>KAPUTI | අපේ සෙට් එකේ පිස්සු වැඩ</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans, Space Grotesk & Noto Sans Sinhala -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* ==========================================================================
-       1. DESIGN TOKENS & BASE VARIABLES
-       ========================================================================== */
+    /* ===== Design Tokens ===== */
     :root {
-      --bg-void: #070709;
-      --bg-primary: #0b0c0f;
+      --bg: #0b0c0f;
       --bg-card: #121318;
-      --bg-card-hover: #181a21;
       --bg-elevated: #1d2029;
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-lime: rgba(163, 255, 18, 0.35);
-
-      --accent-lime: #a3ff12;
-      --accent-lime-dim: #84cc16;
-      --accent-lime-glow: rgba(163, 255, 18, 0.16);
-      --accent-danger: #ff4d5e;
-      --accent-danger-bg: rgba(255, 77, 94, 0.12);
-
-      --text-primary: #f8fafc;
-      --text-secondary: #9ca3af;
-      --text-muted: #6b7280;
-
+      --border: rgba(255,255,255,0.08);
+      --border-lime: rgba(163,255,18,0.35);
+      --lime: #a3ff12;
+      --lime-dim: #84cc16;
+      --lime-glow: rgba(163,255,18,0.16);
+      --danger: #ff4d5e;
+      --danger-bg: rgba(255,77,94,0.12);
+      --text: #f8fafc;
+      --text-2: #9ca3af;
+      --text-3: #6b7280;
       --radius-sm: 10px;
       --radius-md: 16px;
       --radius-lg: 24px;
       --radius-pill: 9999px;
-
-      --font-sans: 'Plus Jakarta Sans', 'Noto Sans Sinhala', system-ui, -apple-system, sans-serif;
-      --font-display: 'Space Grotesk', 'Noto Sans Sinhala', sans-serif;
-      --font-sinhala: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
-
-      --transition-fast: 0.18s cubic-bezier(0.25, 0.8, 0.25, 1);
-      --transition-smooth: 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+      --font-sans: 'Plus Jakarta Sans','Noto Sans Sinhala',system-ui,sans-serif;
+      --font-display: 'Space Grotesk','Noto Sans Sinhala',sans-serif;
+      --font-sinhala: 'Noto Sans Sinhala','Plus Jakarta Sans',sans-serif;
+      --tr-fast: 0.18s cubic-bezier(0.25,0.8,0.25,1);
+      --tr-smooth: 0.32s cubic-bezier(0.16,1,0.3,1);
     }
 
-    /* ==========================================================================
-       2. RESET & GLOBAL STYLES
-       ========================================================================== */
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    /* ===== Reset & Base ===== */
+    *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
+      background: var(--bg);
+      color: var(--text);
       font-family: var(--font-sans);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
@@ -66,49 +51,28 @@
 
     body {
       min-height: 100vh;
-      background-color: var(--bg-primary);
+      background: var(--bg);
       background-image:
-        radial-gradient(circle at 15% 10%, rgba(163, 255, 18, 0.07) 0%, transparent 38%),
-        radial-gradient(circle at 85% 30%, rgba(132, 204, 22, 0.05) 0%, transparent 42%);
+        radial-gradient(circle at 15% 10%, rgba(163,255,18,0.07) 0%, transparent 38%),
+        radial-gradient(circle at 85% 30%, rgba(132,204,22,0.05) 0%, transparent 42%);
       overflow-x: hidden;
     }
 
-    img {
-      max-width: 100%;
-      display: block;
-    }
+    img { max-width: 100%; display: block; }
 
-    button, input, textarea, select {
-      font-family: inherit;
-      color: inherit;
-    }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
 
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
+    a { color: inherit; }
 
-    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, a:focus-visible {
-      outline: 2px solid var(--accent-lime);
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--lime);
       outline-offset: 2px;
     }
 
-    /* Custom Scrollbar */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-void);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #272a35;
-      border-radius: 99px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: var(--accent-lime-dim);
-    }
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #070709; }
+    ::-webkit-scrollbar-thumb { background: #272a35; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--lime-dim); }
 
     .container {
       width: 100%;
@@ -117,21 +81,17 @@
       padding: 0 1.25rem;
     }
 
-    .sinhala {
-      font-family: var(--font-sinhala);
-    }
+    .sinhala { font-family: var(--font-sinhala); }
 
-    /* ==========================================================================
-       3. STICKY NAVBAR
-       ========================================================================== */
+    /* ===== Navbar ===== */
     .navbar {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(11, 12, 15, 0.82);
+      background: rgba(11,12,15,0.82);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border);
     }
 
     .navbar-inner {
@@ -142,81 +102,47 @@
       gap: 1rem;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
+    .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--text); }
 
     .brand-badge {
       width: 40px;
       height: 40px;
       border-radius: 12px;
-      background: linear-gradient(135deg, var(--accent-lime) 0%, #65a30d 100%);
+      background: linear-gradient(135deg, var(--lime) 0%, #65a30d 100%);
       color: #070709;
       display: grid;
       place-items: center;
-      box-shadow: 0 0 20px rgba(163, 255, 18, 0.3);
+      box-shadow: 0 0 20px rgba(163,255,18,0.3);
       flex-shrink: 0;
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; letter-spacing: 0.06em; line-height: 1.1; }
+    .brand-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--lime); font-weight: 700; }
 
-    .brand-name {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.35rem;
-      letter-spacing: 0.06em;
-      line-height: 1.1;
-    }
-
-    .brand-tag {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--accent-lime);
-      font-weight: 700;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
+    .nav-links { display: flex; align-items: center; gap: 0.35rem; }
 
     .nav-link {
       text-decoration: none;
-      color: var(--text-secondary);
+      color: var(--text-2);
       font-size: 0.9rem;
       font-weight: 600;
       padding: 0.5rem 0.9rem;
       border-radius: var(--radius-pill);
-      transition: var(--transition-fast);
+      transition: var(--tr-fast);
     }
 
-    .nav-link:hover, .nav-link.active {
-      color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.06);
-    }
+    .nav-link:hover, .nav-link.active { color: var(--text); background: rgba(255,255,255,0.06); }
 
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
 
     .mobile-menu-btn {
       display: none;
       padding: 0.55rem;
       border-radius: var(--radius-sm);
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-primary);
+      border: 1px solid var(--border);
+      color: var(--text);
     }
 
     @media (max-width: 860px) {
@@ -228,26 +154,16 @@
         right: 0;
         flex-direction: column;
         background: #101116;
-        border-bottom: 1px solid var(--border-subtle);
+        border-bottom: 1px solid var(--border);
         padding: 1rem;
         gap: 0.5rem;
       }
-      .nav-links.open {
-        display: flex;
-      }
-      .nav-link {
-        width: 100%;
-        text-align: center;
-        padding: 0.75rem;
-      }
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
+      .nav-links.open { display: flex; }
+      .nav-link { width: 100%; text-align: center; padding: 0.75rem; }
+      .mobile-menu-btn { display: inline-flex; }
     }
 
-    /* ==========================================================================
-       4. BUTTONS & BADGES
-       ========================================================================== */
+    /* ===== Buttons ===== */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -257,79 +173,45 @@
       border-radius: var(--radius-pill);
       font-weight: 700;
       font-size: 0.88rem;
-      transition: var(--transition-fast);
+      transition: var(--tr-fast);
       white-space: nowrap;
       text-decoration: none;
     }
 
     .btn-primary {
-      background: var(--accent-lime);
+      background: var(--lime);
       color: #070709;
-      box-shadow: 0 4px 18px rgba(163, 255, 18, 0.25);
+      box-shadow: 0 4px 18px rgba(163,255,18,0.25);
     }
-
-    .btn-primary:hover {
-      background: #b5ff3b;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(163, 255, 18, 0.38);
-    }
+    .btn-primary:hover { background: #b5ff3b; transform: translateY(-2px); box-shadow: 0 6px 24px rgba(163,255,18,0.38); }
 
     .btn-secondary {
       background: var(--bg-elevated);
-      color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
+      color: var(--text);
+      border: 1px solid var(--border);
     }
-
-    .btn-secondary:hover {
-      border-color: var(--border-lime);
-      background: #242834;
-      transform: translateY(-1px);
-    }
+    .btn-secondary:hover { border-color: var(--border-lime); background: #242834; transform: translateY(-1px); }
 
     .btn-ghost {
       background: transparent;
-      color: var(--text-secondary);
-      border: 1px solid var(--border-subtle);
+      color: var(--text-2);
+      border: 1px solid var(--border);
     }
+    .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.04); }
 
-    .btn-ghost:hover {
-      color: var(--text-primary);
-      border-color: rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.04);
-    }
+    .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.8rem; }
 
-    .btn-danger {
-      background: var(--accent-danger-bg);
-      color: var(--accent-danger);
-      border: 1px solid rgba(255, 77, 94, 0.3);
-    }
-
-    .btn-danger:hover {
-      background: var(--accent-danger);
-      color: #fff;
-    }
-
-    .btn-sm {
-      padding: 0.45rem 0.85rem;
-      font-size: 0.8rem;
-    }
-
-    /* ==========================================================================
-       5. HERO SECTION
-       ========================================================================== */
-    .hero {
-      padding: 4.5rem 0 3.5rem;
-      position: relative;
-    }
+    /* ===== Hero ===== */
+    .hero { padding: 4.5rem 0 3.5rem; }
 
     .hero-card {
-      background: linear-gradient(145deg, rgba(22, 24, 31, 0.9) 0%, rgba(13, 14, 18, 0.95) 100%);
-      border: 1px solid var(--border-subtle);
+      background: linear-gradient(145deg, rgba(22,24,31,0.9) 0%, rgba(13,14,18,0.95) 100%);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 3rem 2.5rem;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
     }
 
     .hero-card::before {
@@ -339,7 +221,7 @@
       right: -120px;
       width: 340px;
       height: 340px;
-      background: radial-gradient(circle, rgba(163, 255, 18, 0.14) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(163,255,18,0.14) 0%, transparent 70%);
       pointer-events: none;
     }
 
@@ -351,12 +233,8 @@
     }
 
     @media (max-width: 960px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .hero-card {
-        padding: 2rem 1.4rem;
-      }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-card { padding: 2rem 1.4rem; }
     }
 
     .hero-pill {
@@ -365,9 +243,9 @@
       gap: 0.5rem;
       padding: 0.38rem 0.95rem;
       border-radius: var(--radius-pill);
-      background: var(--accent-lime-glow);
+      background: var(--lime-glow);
       border: 1px solid var(--border-lime);
-      color: var(--accent-lime);
+      color: var(--lime);
       font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.06em;
@@ -379,13 +257,13 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--accent-lime);
-      box-shadow: 0 0 10px var(--accent-lime);
+      background: var(--lime);
+      box-shadow: 0 0 10px var(--lime);
       animation: pulse 2s infinite;
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
+      0%,100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.45; transform: scale(0.85); }
     }
 
@@ -399,70 +277,37 @@
       background: linear-gradient(180deg, #ffffff 30%, #a3ff12 130%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
 
     .hero-subtitle {
       font-family: var(--font-sinhala);
       font-size: clamp(1.2rem, 2.5vw, 1.65rem);
       font-weight: 700;
-      color: var(--accent-lime);
+      color: var(--lime);
       margin-bottom: 1rem;
     }
 
-    .hero-desc {
-      color: var(--text-secondary);
-      font-size: 1rem;
-      max-width: 60ch;
-      margin-bottom: 1.85rem;
-    }
+    .hero-desc { color: var(--text-2); font-size: 1rem; max-width: 60ch; margin-bottom: 1.85rem; }
 
-    .hero-cta-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem;
-    }
+    .hero-cta-group { display: flex; flex-wrap: wrap; gap: 0.85rem; }
 
-    /* Hero Right Column: Live Stats + Random Quote Box */
-    .hero-side {
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-    }
+    .hero-side { display: flex; flex-direction: column; gap: 1.1rem; }
 
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-    }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
 
     .stat-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border-subtle);
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
       border-radius: var(--radius-md);
       padding: 1rem 0.85rem;
       text-align: center;
-      transition: var(--transition-fast);
+      transition: var(--tr-fast);
     }
+    .stat-box:hover { border-color: var(--border-lime); transform: translateY(-2px); }
 
-    .stat-box:hover {
-      border-color: var(--border-lime);
-      transform: translateY(-2px);
-    }
-
-    .stat-number {
-      font-family: var(--font-display);
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: var(--accent-lime);
-      line-height: 1.1;
-    }
-
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      margin-top: 0.25rem;
-      font-weight: 600;
-    }
+    .stat-number { font-family: var(--font-display); font-size: 1.85rem; font-weight: 800; color: var(--lime); line-height: 1.1; }
+    .stat-label { font-size: 0.75rem; color: var(--text-2); margin-top: 0.25rem; font-weight: 600; }
 
     .hero-quote-box {
       background: #0d0e12;
@@ -472,42 +317,13 @@
       position: relative;
     }
 
-    .quote-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.65rem;
-    }
+    .quote-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.65rem; }
+    .quote-tag { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--lime); }
+    .hero-quote-text { font-family: var(--font-sinhala); font-size: 0.98rem; color: var(--text); line-height: 1.65; min-height: 3.3rem; }
+    .hero-quote-author { margin-top: 0.6rem; font-size: 0.82rem; color: var(--text-3); font-weight: 600; }
 
-    .quote-tag {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-lime);
-    }
-
-    .hero-quote-text {
-      font-family: var(--font-sinhala);
-      font-size: 0.98rem;
-      color: var(--text-primary);
-      line-height: 1.65;
-      min-height: 3.3rem;
-    }
-
-    .hero-quote-author {
-      margin-top: 0.6rem;
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* ==========================================================================
-       6. SECTION HEADERS & TOOLBARS
-       ========================================================================== */
-    .section {
-      padding: 3.5rem 0;
-    }
+    /* ===== Sections ===== */
+    .section { padding: 3.5rem 0; }
 
     .section-header {
       display: flex;
@@ -523,109 +339,15 @@
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--accent-lime);
+      color: var(--lime);
       margin-bottom: 0.35rem;
       display: block;
     }
 
-    .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3vw, 2.35rem);
-      font-weight: 800;
-      line-height: 1.2;
-    }
+    .section-title { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 800; line-height: 1.2; }
+    .section-sub { color: var(--text-2); font-size: 0.95rem; margin-top: 0.35rem; }
 
-    .section-sub {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
-      margin-top: 0.35rem;
-    }
-
-    /* Data Management & Search Controls */
-    .controls-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.15rem;
-      margin-bottom: 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .search-filter-row {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr;
-      gap: 0.85rem;
-    }
-
-    @media (max-width: 768px) {
-      .search-filter-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .input-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .input-icon {
-      position: absolute;
-      left: 0.95rem;
-      color: var(--text-muted);
-      pointer-events: none;
-    }
-
-    .control-input, .control-select {
-      width: 100%;
-      background: var(--bg-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 0.68rem 0.95rem;
-      font-size: 0.9rem;
-      color: var(--text-primary);
-      transition: var(--transition-fast);
-    }
-
-    .control-input.has-icon {
-      padding-left: 2.55rem;
-    }
-
-    .control-input:focus, .control-select:focus {
-      border-color: var(--accent-lime);
-      outline: none;
-    }
-
-    .data-tools-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .results-count {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-    }
-
-    .results-count strong {
-      color: var(--accent-lime);
-    }
-
-    .backup-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    /* ==========================================================================
-       7. FRIENDS GRID & CARDS
-       ========================================================================== */
+    /* ===== Friends Grid ===== */
     .friends-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
@@ -633,44 +355,38 @@
     }
 
     @media (max-width: 420px) {
-      .friends-grid {
-        grid-template-columns: 1fr;
-      }
+      .friends-grid { grid-template-columns: 1fr; }
     }
 
     .friend-card {
       background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border);
       border-radius: var(--radius-lg);
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 1.15rem;
-      transition: var(--transition-smooth);
+      transition: var(--tr-smooth);
       position: relative;
       overflow: hidden;
     }
 
     .friend-card:hover {
-      background: var(--bg-card-hover);
+      background: #181a21;
       border-color: var(--border-lime);
       transform: translateY(-5px);
-      box-shadow: 0 18px 38px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 38px rgba(0,0,0,0.45);
     }
 
-    .card-top {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
+    .card-top { display: flex; align-items: center; gap: 1rem; }
 
     .avatar-ring {
       width: 68px;
       height: 68px;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, var(--accent-lime), #3f6212);
+      background: linear-gradient(135deg, var(--lime), #3f6212);
       flex-shrink: 0;
     }
 
@@ -688,35 +404,21 @@
       font-family: var(--font-display);
       font-weight: 800;
       font-size: 1.35rem;
-      color: var(--accent-lime);
+      color: var(--lime);
     }
 
-    .card-identity {
-      min-width: 0;
-      flex: 1;
-    }
+    .card-identity { min-width: 0; flex: 1; }
 
-    .card-name-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .card-name {
-      font-size: 1.25rem;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.2;
-    }
+    .card-name-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .card-name { font-size: 1.25rem; font-weight: 800; color: var(--text); line-height: 1.2; }
 
     .nickname-badge {
       font-size: 0.74rem;
       font-weight: 700;
       padding: 0.18rem 0.6rem;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.07);
-      color: var(--text-secondary);
+      background: rgba(255,255,255,0.07);
+      color: var(--text-2);
     }
 
     .funny-title-badge {
@@ -726,9 +428,9 @@
       margin-top: 0.4rem;
       padding: 0.26rem 0.75rem;
       border-radius: var(--radius-pill);
-      background: var(--accent-lime-glow);
+      background: var(--lime-glow);
       border: 1px solid var(--border-lime);
-      color: var(--accent-lime);
+      color: var(--lime);
       font-family: var(--font-sinhala);
       font-size: 0.82rem;
       font-weight: 700;
@@ -739,482 +441,78 @@
       font-size: 0.93rem;
       color: #d1d5db;
       line-height: 1.7;
-      background: rgba(0, 0, 0, 0.25);
+      background: rgba(0,0,0,0.25);
       padding: 0.9rem 1rem;
       border-radius: var(--radius-md);
-      border-left: 3px solid var(--accent-lime);
+      border-left: 3px solid var(--lime);
     }
 
-    .card-details {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-      font-size: 0.85rem;
-    }
+    .card-details { display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.85rem; }
+    .detail-item { display: flex; flex-direction: column; gap: 0.15rem; }
+    .detail-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); font-weight: 700; }
+    .detail-value { font-family: var(--font-sinhala); color: var(--text-2); line-height: 1.5; }
 
-    .detail-item {
-      display: flex;
-      flex-direction: column;
-      gap: 0.15rem;
-    }
-
-    .detail-label {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .detail-value {
-      font-family: var(--font-sinhala);
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    .awards-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-top: 0.2rem;
-    }
+    .awards-wrap { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.2rem; }
 
     .award-chip {
       font-size: 0.75rem;
       font-weight: 600;
       padding: 0.24rem 0.65rem;
       border-radius: var(--radius-pill);
-      background: rgba(163, 255, 18, 0.08);
-      border: 1px solid rgba(163, 255, 18, 0.22);
+      background: rgba(163,255,18,0.08);
+      border: 1px solid rgba(163,255,18,0.22);
       color: #d9f99d;
     }
 
     .special-note-box {
       font-family: var(--font-sinhala);
       font-size: 0.82rem;
-      color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-2);
+      background: rgba(255,255,255,0.03);
       padding: 0.65rem 0.85rem;
       border-radius: var(--radius-sm);
-      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border: 1px dashed rgba(255,255,255,0.12);
     }
 
-    .card-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 0.5rem;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
+    /* ===== Quote Banner ===== */
+    .quote-banner {
+      margin: 3.5rem 0;
+      padding: 2.5rem 1.5rem;
+      border-radius: var(--radius-lg);
+      background: var(--lime);
+      color: #171a14;
       text-align: center;
-      padding: 4rem 1.5rem;
-      background: var(--bg-card);
-      border: 1px dashed var(--border-subtle);
-      border-radius: var(--radius-lg);
     }
 
-    .empty-state h3 {
-      font-size: 1.25rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .empty-state p {
-      color: var(--text-secondary);
-      margin-bottom: 1.25rem;
-    }
-
-    /* ==========================================================================
-       8. FUNNY ZONE SECTION
-       ========================================================================== */
-    .funny-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 1.35rem;
-    }
-
-    .fz-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 1.65rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1.25rem;
-      transition: var(--transition-fast);
-    }
-
-    .fz-card:hover {
-      border-color: var(--border-lime);
-    }
-
-    .fz-card-wide {
-      grid-column: 1 / -1;
-    }
-
-    .fz-header {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .fz-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      background: var(--accent-lime-glow);
-      border: 1px solid var(--border-lime);
-      color: var(--accent-lime);
-      display: grid;
-      place-items: center;
-      font-size: 1.2rem;
-      flex-shrink: 0;
-    }
-
-    .fz-title {
-      font-size: 1.12rem;
-      font-weight: 800;
-    }
-
-    .fz-subtitle {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .fz-stage {
-      background: var(--bg-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      min-height: 125px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    .quote-banner p {
       font-family: var(--font-sinhala);
-    }
-
-    .fz-stage.shuffling {
-      border-color: var(--accent-lime);
-      box-shadow: 0 0 24px rgba(163, 255, 18, 0.15);
-    }
-
-    .fz-main-text {
-      font-size: 1.02rem;
-      line-height: 1.7;
-      color: var(--text-primary);
-    }
-
-    .fz-meta-text {
-      margin-top: 0.6rem;
-      font-size: 0.85rem;
-      color: var(--accent-lime);
-      font-weight: 700;
-    }
-
-    .fz-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-    }
-
-    .facts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 0.9rem;
-    }
-
-    .fact-pill-card {
-      background: var(--bg-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1rem;
-      transition: var(--transition-fast);
-    }
-
-    .fact-pill-card:hover {
-      border-color: var(--border-lime);
-      transform: translateY(-2px);
-    }
-
-    .fact-num {
-      font-family: var(--font-display);
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--accent-lime);
-      margin-bottom: 0.35rem;
-      display: block;
-    }
-
-    .fact-text {
-      font-family: var(--font-sinhala);
-      font-size: 0.9rem;
-      color: #d1d5db;
-      line-height: 1.55;
-    }
-
-    /* ==========================================================================
-       9. ABOUT SECTION
-       ========================================================================== */
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 1.5rem;
-    }
-
-    @media (max-width: 860px) {
-      .about-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .about-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 2rem;
-    }
-
-    .creator-box {
-      background: var(--bg-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 1.25rem;
-      margin-top: 1rem;
-    }
-
-    .disclaimer-banner {
-      margin-top: 1.5rem;
-      padding: 1rem 1.25rem;
-      border-radius: var(--radius-md);
-      background: rgba(163, 255, 18, 0.06);
-      border: 1px solid var(--border-lime);
-      font-family: var(--font-sinhala);
-      font-size: 0.88rem;
-      color: #e5e7eb;
-    }
-
-    /* ==========================================================================
-       10. MODALS (ADD/EDIT FRIEND, DELETE CONFIRM, CREATOR EDIT)
-       ========================================================================== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      background: rgba(4, 5, 7, 0.82);
-      backdrop-filter: blur(8px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      overflow-y: auto;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-      animation: fadeIn 0.2s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    .modal-dialog {
-      background: #13151c;
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      width: 100%;
-      max-width: 640px;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 1.75rem;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
-    }
-
-    .modal-dialog.modal-sm {
-      max-width: 440px;
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 1rem;
-      margin-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .modal-title {
-      font-size: 1.25rem;
-      font-weight: 800;
-    }
-
-    .close-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-secondary);
-      display: grid;
-      place-items: center;
-      font-size: 1.1rem;
-    }
-
-    .close-btn:hover {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    @media (max-width: 600px) {
-      .form-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    .form-label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text-secondary);
-    }
-
-    .form-label span {
-      color: var(--accent-lime);
-    }
-
-    .form-textarea {
-      width: 100%;
-      min-height: 96px;
-      resize: vertical;
-      background: var(--bg-primary);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      padding: 0.75rem 0.95rem;
-      font-family: var(--font-sinhala);
-      font-size: 0.92rem;
+      font-size: clamp(1.3rem, 3.4vw, 2.2rem);
+      font-weight: 900;
       line-height: 1.6;
+      margin: 0;
     }
 
-    .form-textarea:focus {
-      border-color: var(--accent-lime);
-      outline: none;
-    }
+    .quote-banner small { display: block; margin-top: 0.75rem; font-weight: 800; font-size: 0.85rem; }
 
-    .photo-upload-box {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-      background: var(--bg-primary);
-      border: 1px dashed var(--border-subtle);
-      border-radius: var(--radius-md);
-      padding: 0.85rem;
-    }
-
-    .preview-circle {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: var(--bg-elevated);
-      border: 2px solid var(--accent-lime);
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: var(--accent-lime);
-      flex-shrink: 0;
-    }
-
-    .preview-circle img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .modal-footer {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.75rem;
-      margin-top: 1.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    /* ==========================================================================
-       11. TOAST NOTIFICATION & FOOTER
-       ========================================================================== */
-    .toast-container {
-      position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      z-index: 200;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      pointer-events: none;
-    }
-
-    .toast {
-      background: #161922;
-      border: 1px solid var(--accent-lime);
-      color: var(--text-primary);
-      padding: 0.85rem 1.2rem;
-      border-radius: var(--radius-md);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
-      font-size: 0.88rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      animation: slideUp 0.25s ease-out;
-    }
-
-    @keyframes slideUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    /* ===== Footer ===== */
     .footer {
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border);
       padding: 2.25rem 0;
-      margin-top: 3rem;
+      margin-top: 2rem;
       text-align: center;
-      color: var(--text-muted);
+      color: var(--text-3);
       font-size: 0.85rem;
     }
 
-    .footer strong {
-      color: var(--accent-lime);
-    }
+    .footer strong { color: var(--lime); }
   </style>
 </head>
 <body>
 
-  <!-- ========================================================================
-       STICKY NAVIGATION BAR
-       ======================================================================== -->
+  <!-- ===================== NAVBAR ===================== -->
   <header class="navbar">
     <div class="container navbar-inner">
       <a href="#home" class="brand" aria-label="KAPUTI Home">
-        <!-- Custom Abstract Geometric Emblem (Strictly NO birds/crows) -->
         <div class="brand-badge" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
@@ -1231,14 +529,11 @@
       <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
         <a href="#home" class="nav-link">Home</a>
         <a href="#friends" class="nav-link">Friends</a>
-        <a href="#funny-zone" class="nav-link">Funny Zone</a>
-        <a href="#about" class="nav-link">About</a>
+        <a href="#quotes" class="nav-link">Quotes</a>
       </nav>
 
       <div class="nav-actions">
-        <button type="button" class="btn btn-primary btn-sm" id="navAddFriendBtn">
-          <span>+ Add Friend</span>
-        </button>
+        <a href="#friends" class="btn btn-primary btn-sm">+ Add Friend</a>
         <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -1251,9 +546,7 @@
   </header>
 
   <main>
-    <!-- ======================================================================
-         HERO / HOMEPAGE SECTION
-         ====================================================================== -->
+    <!-- ===================== HERO ===================== -->
     <section id="home" class="hero">
       <div class="container">
         <div class="hero-card">
@@ -1266,24 +559,23 @@
               <h1 class="hero-title">KAPUTI</h1>
               <p class="hero-subtitle">අපේ සෙට් එකේ පිස්සු වැඩවල නිල වෙබ් අඩවිය</p>
               <p class="hero-desc sinhala">
-                ආයුබෝවන්! මේක තමයි අපේ සෙට් එකේ හැමෝගෙම අමුතු පුරුදු, ලොකු සීන්, කෑම පෙරේතකම් සහ නොනවතින බැනුම් එකම තැනකට එකතු කරපු නිල විනෝද වෙබ් අඩවිය. (කලින්ම කියන්නම්—මේක කපුටන් ගැන වෙබ් අඩවියක් නෙවෙයි, අපේ යාළුවන්ගේ පිස්සු ලෝකය!)
+                ආයුබෝවන්! මේක තමයි අපේ සෙට් එකේ හැමෝගෙම අමුතු පුරුදු, ලොකු සීන්, කෑම පෙරේතකම් සහ නොනවතින බැනුම් එකම තැනකට එකතු කරපු නිල විනෝද වෙබ් අඩවිය.
               </p>
               <div class="hero-cta-group">
-                <a href="#friends" class="btn btn-primary">සෙට් එක බලන්න (Friends)</a>
-                <a href="#funny-zone" class="btn btn-secondary">Funny Zone එකට යන්න 😂</a>
+                <a href="#friends" class="btn btn-primary">සෙට් එක බලන්න ↓</a>
+                <a href="#quotes" class="btn btn-secondary">රන් වදන් බලන්න 💬</a>
               </div>
             </div>
 
             <div class="hero-side">
-              <!-- Live Squad Counters -->
               <div class="stats-row" aria-label="Squad Statistics">
                 <div class="stat-box">
-                  <div class="stat-number" id="statTotalFriends">5</div>
-                  <div class="stat-label">Total Friends</div>
+                  <div class="stat-number">6</div>
+                  <div class="stat-label">Friends</div>
                 </div>
                 <div class="stat-box">
-                  <div class="stat-number" id="statTotalAwards">10</div>
-                  <div class="stat-label">Comedy Awards</div>
+                  <div class="stat-number">12</div>
+                  <div class="stat-label">Awards</div>
                 </div>
                 <div class="stat-box">
                   <div class="stat-number">100%</div>
@@ -1291,13 +583,10 @@
                 </div>
               </div>
 
-              <!-- Hero Random Quote Card -->
               <div class="hero-quote-box">
                 <div class="quote-header">
                   <span class="quote-tag">⚡ සෙට් එකේ අද දවසේ වදන</span>
-                  <button type="button" class="btn btn-ghost btn-sm" id="heroNextQuoteBtn" aria-label="Next Hero Quote">
-                    ↻ Next
-                  </button>
+                  <button type="button" class="btn btn-ghost btn-sm" id="nextQuoteBtn">↻ Next</button>
                 </div>
                 <p class="hero-quote-text" id="heroQuoteText"></p>
                 <p class="hero-quote-author" id="heroQuoteAuthor"></p>
@@ -1308,1362 +597,272 @@
       </div>
     </section>
 
-    <!-- ======================================================================
-         FRIENDS MANAGEMENT SYSTEM
-         ====================================================================== -->
+    <!-- ===================== FRIENDS ===================== -->
     <section id="friends" class="section">
       <div class="container">
         <div class="section-header">
           <div>
             <span class="section-eyebrow">The Legendary Roster</span>
-            <h2 class="section-title">KAPUTI සෙට් එක (Friends Directory)</h2>
-            <p class="section-sub sinhala">ඕනෑම කෙනෙක්ගේ විස්තර Edit කරන්න, අලුත් යාළුවෙක් එකතු කරන්න, නැත්නම් සම්මාන බලන්න.</p>
-          </div>
-          <button type="button" class="btn btn-primary" id="mainAddFriendBtn">
-            + අලුත් යාළුවෙක් Add කරන්න
-          </button>
-        </div>
-
-        <!-- Search, Filter, Sort & JSON Data Controls -->
-        <div class="controls-panel" role="region" aria-label="Search and Filter Friends">
-          <div class="search-filter-row">
-            <div class="input-wrap">
-              <svg class="input-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <input
-                type="search"
-                id="searchInput"
-                class="control-input has-icon"
-                placeholder="නම හෝ Nickname එකෙන් සොයන්න..."
-                aria-label="Search friends by name or nickname"
-              />
-            </div>
-
-            <select id="filterSelect" class="control-select" aria-label="Filter by funny title or personality">
-              <option value="ALL">සියලුම චරිත (All Titles & Vibes)</option>
-            </select>
-
-            <select id="sortSelect" class="control-select" aria-label="Sort friends">
-              <option value="recent">Sort: Recently Added</option>
-              <option value="az">Sort: Name (A - Z)</option>
-              <option value="za">Sort: Name (Z - A)</option>
-              <option value="oldest">Sort: Original Order</option>
-            </select>
-          </div>
-
-          <div class="data-tools-row">
-            <div class="results-count" id="resultsCountText">
-              Showing <strong>5</strong> friends
-            </div>
-            <div class="backup-buttons">
-              <button type="button" class="btn btn-ghost btn-sm" id="exportJsonBtn" title="Download friends list as JSON">
-                ⬇ Export JSON
-              </button>
-              <label class="btn btn-ghost btn-sm" for="importJsonInput" title="Upload JSON backup file" style="cursor:pointer;">
-                ⬆ Import JSON
-              </label>
-              <input type="file" id="importJsonInput" accept=".json,application/json" hidden />
-              <button type="button" class="btn btn-ghost btn-sm" id="resetDataBtn" title="Restore original 5 friends">
-                ↺ Reset Sample Data
-              </button>
-            </div>
+            <h2 class="section-title">KAPUTI සෙට් එක 🖤</h2>
+            <p class="section-sub sinhala">එක එක විදිහේ වැඩකාරයෝ හයක්. හැබැයි කෑම දැක්කම ඔක්කොම එකයි!</p>
           </div>
         </div>
 
-        <!-- Friends Cards Grid -->
-        <div class="friends-grid" id="friendsGrid" aria-live="polite"></div>
+        <div class="friends-grid">
+
+          <!-- Friend 1 -->
+          <article class="friend-card">
+            <div>
+              <div class="card-top">
+                <div class="avatar-ring"><div class="avatar-fallback">N</div></div>
+                <div class="card-identity">
+                  <div class="card-name-row">
+                    <h3 class="card-name">Nethushi</h3>
+                    <span class="nickname-badge">@Nethu</span>
+                  </div>
+                  <div class="funny-title-badge">⚡ විකාර රැජින</div>
+                </div>
+              </div>
+              <p class="card-description" style="margin-top:1rem;">Nethushi කියන්නේ සෙට් එකේ හිනාවේ උල්පත. කිසිම හේතුවක් නැතුව එකපාරටම හිනාවෙලා අනිත් අයවත් confuse කරන්න එයාට පුදුම හැකියාවක් තියෙනවා! 😂</p>
+              <div class="card-details" style="margin-top:1rem;">
+                <div class="detail-item">
+                  <span class="detail-label">Signature Habits</span>
+                  <span class="detail-value">හේතුවක් නැතුව හිනාවීම, කතා මැද්දේ අමුතුම facial reactions දීම</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Funny Awards</span>
+                  <div class="awards-wrap">
+                    <span class="award-chip">🏆 Best Random Laugh Award</span>
+                    <span class="award-chip">🏆 Drama Queen of the Year</span>
+                  </div>
+                </div>
+                <div class="special-note-box">📝 සෙට් එකේ mood එක 100% fix කරන්න Nethushi හිටියම ඇති.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Friend 2 -->
+          <article class="friend-card">
+            <div>
+              <div class="card-top">
+                <div class="avatar-ring"><div class="avatar-fallback">Y</div></div>
+                <div class="card-identity">
+                  <div class="card-name-row">
+                    <h3 class="card-name">Yashmika</h3>
+                    <span class="nickname-badge">@Yashi</span>
+                  </div>
+                  <div class="funny-title-badge">⚡ ලොකු සීන් කොල්ලා</div>
+                </div>
+              </div>
+              <p class="card-description" style="margin-top:1rem;">Yashmika කියන්නේ සෙට් එකේ තමන්ගේම style එකක් තියෙන කොල්ලා. කොහේ ගියත් පොඩි ලොකු සීන් එකක් දාන්න අමතක කරන්නේ නැහැ. සමහර වෙලාවට වැඩක් කරන්න කලින්ම ඒක ගැන ලොකු announcement එකක් දෙනවා! 😎</p>
+              <div class="card-details" style="margin-top:1rem;">
+                <div class="detail-item">
+                  <span class="detail-label">Signature Habits</span>
+                  <span class="detail-value">වැඩක් කරන්න කලින් ලොකු announcement දීම, හැමතැනම තමන්ගේම style එක maintain කිරීම</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Funny Awards</span>
+                  <div class="awards-wrap">
+                    <span class="award-chip">🏆 CEO of Loku Scene</span>
+                    <span class="award-chip">🏆 Grand Announcement Champion</span>
+                  </div>
+                </div>
+                <div class="special-note-box">📝 කොච්චර ලොකු සීන් දැම්මත් අන්තිමට සෙට් එකේ වැඩවලට මුලින්ම ඉන්නේ මෙයා තමයි.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Friend 3 -->
+          <article class="friend-card">
+            <div>
+              <div class="card-top">
+                <div class="avatar-ring"><div class="avatar-fallback">O</div></div>
+                <div class="card-identity">
+                  <div class="card-name-row">
+                    <h3 class="card-name">Osadi</h3>
+                    <span class="nickname-badge">@Osa</span>
+                  </div>
+                  <div class="funny-title-badge">⚡ සෙට් එකේ පෙරේතයා</div>
+                </div>
+              </div>
+              <p class="card-description" style="margin-top:1rem;">Osadi ගැන කතා කරනකොට මුලින්ම මතක් වෙන්නේ කෑම! කොහේ හරි කෑම තියෙනවා කිව්වොත් මෙයාගේ අවධානය එකපාරටම ඒ පැත්තට යනවා. කෑම බෙදන වෙලාවට නම් Osadiගේ speed එක වෙනම level එකක්! 🍕</p>
+              <div class="card-details" style="margin-top:1rem;">
+                <div class="detail-item">
+                  <span class="detail-label">Signature Habits</span>
+                  <span class="detail-value">කෑම සුවඳ ආපු ගමන් අවධානය වෙනස් වීම, කෑම බෙදනකොට ultra-fast speed එක</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Funny Awards</span>
+                  <div class="awards-wrap">
+                    <span class="award-chip">🏆 Fastest Eater Alive</span>
+                    <span class="award-chip">🏆 Master of Snacks</span>
+                  </div>
+                </div>
+                <div class="special-note-box">📝 Osadi ඉන්න තැනක කෑම පිඟානක් තියලා අහක බලන්න එපා!</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Friend 4 -->
+          <article class="friend-card">
+            <div>
+              <div class="card-top">
+                <div class="avatar-ring"><div class="avatar-fallback">E</div></div>
+                <div class="card-identity">
+                  <div class="card-name-row">
+                    <h3 class="card-name">Erangi</h3>
+                    <span class="nickname-badge">@Era</span>
+                  </div>
+                  <div class="funny-title-badge">⚡ පොකට් ස්ටයිල් චරිතය</div>
+                </div>
+              </div>
+              <p class="card-description" style="margin-top:1rem;">Erangi කියන්නේ සෙට් එකේ අනිත් අයටත් අමතක නොවන අමුතු පුරුදු තියෙන කෙනෙක්. විශේෂයෙන් කලිසම ඇතුළට අත දාගෙන ඉන්න එයාගේ අමුතු පුරුද්ද නිසා සෙට් එකේ විහිළුවට නිතරම මාතෘකාවක් වෙනවා. 😂</p>
+              <div class="card-details" style="margin-top:1rem;">
+                <div class="detail-item">
+                  <span class="detail-label">Signature Habits</span>
+                  <span class="detail-value">කලිසම ඇතුළට අත දාගෙන ඉඳීම</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Funny Awards</span>
+                  <div class="awards-wrap">
+                    <span class="award-chip">🏆 Signature Pose Legend</span>
+                    <span class="award-chip">🏆 Walking Comedy Episode</span>
+                  </div>
+                </div>
+                <div class="special-note-box">📝 කොහේ ගියත් Erangiගේ ඒ signature pose එක නම් වරදින්නේ නැහැ.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Friend 5 -->
+          <article class="friend-card">
+            <div>
+              <div class="card-top">
+                <div class="avatar-ring"><div class="avatar-fallback">M</div></div>
+                <div class="card-identity">
+                  <div class="card-name-row">
+                    <h3 class="card-name">Manuli</h3>
+                    <span class="nickname-badge">@Manu</span>
+                  </div>
+                  <div class="funny-title-badge">⚡ බැනුම් මැෂිම</div>
+                </div>
+              </div>
+              <p class="card-description" style="margin-top:1rem;">Manuli කියන්නේ සෙට් එකේ නිල "බැනුම් මැෂිම". මොන දේ කළත් මොකක් හරි කියලා බයින්න දෙයක් හොයාගන්නවා. කවුරුහරි පොඩි වැරැද්දක් කළත් ඒක අල්ලගෙන දිගටම කියවනවා! 📢</p>
+              <div class="card-details" style="margin-top:1rem;">
+                <div class="detail-item">
+                  <span class="detail-label">Signature Habits</span>
+                  <span class="detail-value">පොඩි වැරැද්දක් අල්ලගෙන දිගටම කියවීම, නිහඬතාවය බිඳිමින් බැනුමක් පටන් ගැනීම</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Funny Awards</span>
+                  <div class="awards-wrap">
+                    <span class="award-chip">🏆 Non-Stop Banum Machine</span>
+                    <span class="award-chip">🏆 Chief Complaint Officer</span>
+                  </div>
+                </div>
+                <div class="special-note-box">📝 Manuli බනින්නේ නැති දවසක් තිබුණොත් සෙට් එකම හිතන්නේ එයාට අසනීපයක් කියලා!</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Friend 6: Shaini -->
+          <article class="friend-card">
+            <div>
+              <div class="card-top">
+                <div class="avatar-ring"><div class="avatar-fallback">S</div></div>
+                <div class="card-identity">
+                  <div class="card-name-row">
+                    <h3 class="card-name">Shaini</h3>
+                    <span class="nickname-badge">@Shai</span>
+                  </div>
+                  <div class="funny-title-badge">⚡ හැමවෙලේම පැණි දෙන කෙනා</div>
+                </div>
+              </div>
+              <p class="card-description" style="margin-top:1rem;">Shaini කියන්නේ සෙට් එකේ හැමවෙලේම පැණි දෙන චරිතය! කවුරු මොනවා කිව්වත්, මොන සීන් එකක් වුණත් නොනවත්වා පැණි හලන්න නම් Shainiට කිසිම අමාරුවක් නැහැ. සෙට් එකේ sweet-talk department එකේ head තමයි මෙයා! 🍯</p>
+              <div class="card-details" style="margin-top:1rem;">
+                <div class="detail-item">
+                  <span class="detail-label">Signature Habits</span>
+                  <span class="detail-value">හැමවෙලේම පැණි දීම, පොඩි දේටත් extra sweet comments දැමීම</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Funny Awards</span>
+                  <div class="awards-wrap">
+                    <span class="award-chip">🏆 24/7 Pani Supplier</span>
+                    <span class="award-chip">🏆 Sweetest Drama Specialist</span>
+                  </div>
+                </div>
+                <div class="special-note-box">📝 Shaini කතා කරනකොට ළඟ ඉන්න අයට sugar rush එකක් එන එක sure!</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         FUNNY ZONE (INTERACTIVE ENTERTAINMENT)
-         ====================================================================== -->
-    <section id="funny-zone" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">Comedy & Chaos Engine</span>
-            <h2 class="section-title">Funny Zone 😂</h2>
-            <p class="section-sub sinhala">සෙට් එකේ විහිළු, අහඹු චරිත තේරීම් සහ සම්මාන බෙදා දෙන විනෝද කලාපය.</p>
-          </div>
-        </div>
-
-        <div class="funny-grid">
-          <!-- 1. Random Sinhala Jokes -->
-          <article class="fz-card">
-            <div>
-              <div class="fz-header">
-                <div class="fz-icon">🤣</div>
-                <div>
-                  <h3 class="fz-title">Random Sinhala Jokes</h3>
-                  <p class="fz-subtitle">සෙට් එකේ සුපිරි විහිළු කතා</p>
-                </div>
-              </div>
-              <div class="fz-stage" style="margin-top:1rem;">
-                <p class="fz-main-text" id="jokeText"></p>
-                <p class="fz-meta-text" id="jokeTag"></p>
-              </div>
-            </div>
-            <div class="fz-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="nextJokeBtn">Next Joke ➔</button>
-            </div>
-          </article>
-
-          <!-- 2. Random Funny Friend Picker -->
-          <article class="fz-card">
-            <div>
-              <div class="fz-header">
-                <div class="fz-icon">🎯</div>
-                <div>
-                  <h3 class="fz-title">Random Friend Picker</h3>
-                  <p class="fz-subtitle">අද දවසේ පිස්සු චරිතය කවුද?</p>
-                </div>
-              </div>
-              <div class="fz-stage" id="pickerStage" style="margin-top:1rem;">
-                <p class="fz-main-text" id="pickedFriendName">පහළ button එක ඔබලා කෙනෙක්ව තෝරන්න!</p>
-                <p class="fz-meta-text" id="pickedFriendReason"></p>
-              </div>
-            </div>
-            <div class="fz-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="pickFriendBtn">🎲 Pick Random Friend</button>
-            </div>
-          </article>
-
-          <!-- 3. Funny Awards Generator -->
-          <article class="fz-card">
-            <div>
-              <div class="fz-header">
-                <div class="fz-icon">🏆</div>
-                <div>
-                  <h3 class="fz-title">Funny Awards Generator</h3>
-                  <p class="fz-subtitle">අලුත් විහිළු සම්මානයක් දෙමු</p>
-                </div>
-              </div>
-              <div class="fz-stage" style="margin-top:1rem;">
-                <p class="fz-main-text" id="generatedAwardTitle">සම්මානයක් generate කරන්න...</p>
-                <p class="fz-meta-text" id="generatedAwardRecipient"></p>
-              </div>
-            </div>
-            <div class="fz-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="generateAwardBtn">✨ Generate Award</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="saveAwardToFriendBtn" disabled>
-                + Profile එකට දාන්න
-              </button>
-            </div>
-          </article>
-
-          <!-- 4. Random Friend Quotes -->
-          <article class="fz-card">
-            <div>
-              <div class="fz-header">
-                <div class="fz-icon">💬</div>
-                <div>
-                  <h3 class="fz-title">සෙට් එකේ රන් වදන්</h3>
-                  <p class="fz-subtitle">Random Friend Quotes</p>
-                </div>
-              </div>
-              <div class="fz-stage" style="margin-top:1rem;">
-                <p class="fz-main-text" id="fzQuoteText"></p>
-                <p class="fz-meta-text" id="fzQuoteSpeaker"></p>
-              </div>
-            </div>
-            <div class="fz-actions">
-              <button type="button" class="btn btn-secondary btn-sm" id="nextFzQuoteBtn">තව වදනක් ↻</button>
-            </div>
-          </article>
-
-          <!-- 5. Funny Facts About KAPUTI -->
-          <article class="fz-card fz-card-wide">
-            <div class="fz-header">
-              <div class="fz-icon">🤫</div>
-              <div>
-                <h3 class="fz-title">KAPUTI සෙට් එක ගැන රහස් තොරතුරු (Funny Facts)</h3>
-                <p class="fz-subtitle">කවුරුත් දන්න ඒත් කවුරුත් පිළිගන්නේ නැති ඇත්ත කතා</p>
-              </div>
-            </div>
-            <div class="facts-grid" id="funnyFactsGrid"></div>
-          </article>
-        </div>
+    <!-- ===================== QUOTE BANNER ===================== -->
+    <div class="container">
+      <div class="quote-banner" id="quotes">
+        <p>“කෑම තියෙන තැන අපි ඉන්නවා...<br>කෑම නැති තැනත් අපි හොයනවා!”</p>
+        <small>— KAPUTI කපුටු සංගමයේ නීතිය 🐦</small>
       </div>
-    </section>
-
-    <!-- ======================================================================
-         ABOUT SECTION
-         ====================================================================== -->
-    <section id="about" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="section-eyebrow">Behind The Chaos</span>
-            <h2 class="section-title">About KAPUTI</h2>
-          </div>
-        </div>
-
-        <div class="about-grid">
-          <div class="about-card">
-            <h3 style="font-size:1.3rem; font-weight:800; margin-bottom:0.85rem;">මොකක්ද මේ KAPUTI කියන්නේ?</h3>
-            <p class="sinhala" style="color:#d1d5db; line-height:1.8; margin-bottom:1rem;">
-              මුලින්ම පැහැදිලි කරන්න ඕන දේ තමයි <strong>KAPUTI</strong> කියන්නේ කපුටන් ගැන හදපු වෙබ් අඩවියක් නෙවෙයි! මේක අපේ යාළුවෝ සෙට් එකේ තියෙන නොනවතින කියවිල්ල, එකිනෙකාට කරන විහිළු, කෑමට තියෙන පෙරේතකම සහ අමුතු පුරුදු සමරන්න හදපු පෞද්ගලික විනෝද portal එකක්.
-            </p>
-            <p class="sinhala" style="color:var(--text-secondary); line-height:1.8;">
-              කොහේ හරි එකතු වුණොත් විනාඩි 5ක් යන්න කලින් කවුරුහරි ලොකු සීන් එකක් දානවා, කවුරුහරි කෑම හොයනවා, තව කෙනෙක් බනින්න පටන් ගන්නවා, අනිත් අය බඩ අල්ලගෙන හිනාවෙනවා. ඒ සුන්දර මතකයන් හැමදාම තියාගන්න තමයි KAPUTI නිර්මාණය වුණේ.
-            </p>
-
-            <div class="disclaimer-banner">
-              <strong>⚠️ Friendly Disclaimer:</strong> මෙම වෙබ් අඩවියේ සඳහන් සියලුම විහිළු, නම්, සම්මාන සහ විස්තර හුදෙක් අපේ යාළුවන් අතර විනෝදය සහ මිත්‍රත්වය සඳහා පමණක් නිර්මාණය කර ඇත. කිසිවෙකුට අපහාස කිරීමේ අරමුණක් නොමැත.
-            </div>
-          </div>
-
-          <div class="about-card">
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
-              <h3 style="font-size:1.25rem; font-weight:800;">Website Creator Info</h3>
-              <button type="button" class="btn btn-secondary btn-sm" id="editCreatorBtn">✎ Edit Info</button>
-            </div>
-            <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0.25rem;">
-              Customizable creator & squad admin details
-            </p>
-
-            <div class="creator-box">
-              <div style="margin-bottom:0.85rem;">
-                <span class="detail-label">Created By</span>
-                <p id="creatorNameDisplay" style="font-size:1.1rem; font-weight:800; color:var(--accent-lime);"></p>
-              </div>
-              <div style="margin-bottom:0.85rem;">
-                <span class="detail-label">Role / Title</span>
-                <p id="creatorRoleDisplay" class="sinhala" style="font-size:0.95rem; font-weight:600;"></p>
-              </div>
-              <div>
-                <span class="detail-label">Creator Note</span>
-                <p id="creatorNoteDisplay" class="sinhala" style="font-size:0.9rem; color:var(--text-secondary); line-height:1.65;"></p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+    </div>
   </main>
 
+  <!-- ===================== FOOTER ===================== -->
   <footer class="footer">
     <div class="container">
       <p><strong>KAPUTI</strong> — අපේ සෙට් එකේ පිස්සු වැඩවල නිල වෙබ් අඩවිය</p>
-      <p style="margin-top:0.35rem;">All profiles and edits are saved safely in your browser's local storage.</p>
+      <p style="margin-top:0.35rem;">කාක් කාක්! 😂🖤</p>
     </div>
   </footer>
 
-  <!-- ========================================================================
-       MODAL 1: ADD / EDIT FRIEND FORM
-       ======================================================================== -->
-  <div class="modal-backdrop" id="friendModal" role="dialog" aria-modal="true" aria-labelledby="friendModalTitle">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h3 class="modal-title" id="friendModalTitle">අලුත් යාළුවෙක් එකතු කරන්න</h3>
-        <button type="button" class="close-btn" id="closeFriendModalBtn" aria-label="Close modal">✕</button>
-      </div>
-
-      <form id="friendForm">
-        <input type="hidden" id="friendIdInput" />
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label class="form-label" for="fullNameInput">Full Name <span>*</span></label>
-            <input type="text" id="fullNameInput" class="control-input" placeholder="උදා: Nethushi" required />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="nicknameInput">Nickname <span>*</span></label>
-            <input type="text" id="nicknameInput" class="control-input" placeholder="උදා: Nethu" required />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="genderInput">Gender (Optional)</label>
-            <select id="genderInput" class="control-select">
-              <option value="">Select Gender (Optional)</option>
-              <option value="Female">Female</option>
-              <option value="Male">Male</option>
-              <option value="Other">Other</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="funnyTitleInput">Funny Title <span>*</span></label>
-            <input type="text" id="funnyTitleInput" class="control-input" placeholder="උදා: ලොකු සීන් කොල්ලා" required />
-          </div>
-
-          <div class="form-group full">
-            <label class="form-label">Profile Picture (Upload Photo)</label>
-            <div class="photo-upload-box">
-              <div class="preview-circle" id="photoPreviewBox">?</div>
-              <div style="flex:1; display:flex; flex-direction:column; gap:0.45rem;">
-                <input type="file" id="photoFileInput" accept="image/*" style="font-size:0.82rem;" />
-                <div style="display:flex; gap:0.5rem;">
-                  <button type="button" class="btn btn-ghost btn-sm" id="clearPhotoBtn">Remove Photo</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="form-group full">
-            <label class="form-label" for="descriptionInput">Long Sinhala Description <span>*</span></label>
-            <textarea id="descriptionInput" class="form-textarea" placeholder="මෙයාගේ පිස්සු වැඩ ගැන විස්තරයක් ලියන්න..." required></textarea>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="personalityInput">Personality</label>
-            <input type="text" id="personalityInput" class="control-input" placeholder="චරිත ස්වභාවය..." />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="habitsInput">Habits (පුරුදු)</label>
-            <input type="text" id="habitsInput" class="control-input" placeholder="අමුතු පුරුදු..." />
-          </div>
-
-          <div class="form-group full">
-            <label class="form-label" for="awardsInput">Funny Awards (කොමා මගින් වෙන් කරන්න)</label>
-            <input type="text" id="awardsInput" class="control-input" placeholder="උදා: Best Laugh Award, Snack Queen" />
-          </div>
-
-          <div class="form-group full">
-            <label class="form-label" for="notesInput">Special Notes</label>
-            <input type="text" id="notesInput" class="control-input" placeholder="විශේෂ සටහනක්..." />
-          </div>
-        </div>
-
-        <div class="modal-footer">
-          <button type="button" class="btn btn-ghost" id="cancelFriendModalBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary" id="saveFriendSubmitBtn">Save Profile</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       MODAL 2: CONFIRMATION DIALOG (DELETE OR RESET)
-       ======================================================================== -->
-  <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
-    <div class="modal-dialog modal-sm">
-      <div class="modal-header">
-        <h3 class="modal-title" id="confirmModalTitle">Confirm Action</h3>
-        <button type="button" class="close-btn" id="closeConfirmModalBtn" aria-label="Close confirmation">✕</button>
-      </div>
-      <p class="sinhala" id="confirmModalMessage" style="color:#d1d5db; line-height:1.65;"></p>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-ghost" id="cancelConfirmBtn">Cancel</button>
-        <button type="button" class="btn btn-danger" id="proceedConfirmBtn">Confirm</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================================
-       MODAL 3: EDIT CREATOR INFO
-       ======================================================================== -->
-  <div class="modal-backdrop" id="creatorModal" role="dialog" aria-modal="true" aria-labelledby="creatorModalTitle">
-    <div class="modal-dialog modal-sm">
-      <div class="modal-header">
-        <h3 class="modal-title" id="creatorModalTitle">Edit Creator Info</h3>
-        <button type="button" class="close-btn" id="closeCreatorModalBtn" aria-label="Close modal">✕</button>
-      </div>
-      <form id="creatorForm">
-        <div class="form-grid" style="grid-template-columns:1fr;">
-          <div class="form-group">
-            <label class="form-label" for="creatorNameInput">Creator Name</label>
-            <input type="text" id="creatorNameInput" class="control-input" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="creatorRoleInput">Role / Title</label>
-            <input type="text" id="creatorRoleInput" class="control-input" required />
-          </div>
-          <div class="form-group">
-            <label class="form-label" for="creatorNoteInput">Creator Note</label>
-            <textarea id="creatorNoteInput" class="form-textarea" required></textarea>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-ghost" id="cancelCreatorModalBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Info</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- Toast Container -->
-  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
-
-  <!-- ========================================================================
-       JAVASCRIPT APPLICATION LOGIC
-       ======================================================================== -->
+  <!-- ===================== JAVASCRIPT ===================== -->
   <script>
     (() => {
       'use strict';
 
-      /* ----------------------------------------------------------------------
-         1. STORAGE KEYS & DEFAULT DATA
-         ---------------------------------------------------------------------- */
-      const STORAGE_KEY_FRIENDS = 'kaputi_friends_data_v1';
-      const STORAGE_KEY_CREATOR = 'kaputi_creator_info_v1';
-
-      const DEFAULT_FRIENDS = [
-        {
-          id: 'friend-nethushi',
-          fullName: 'Nethushi',
-          nickname: 'Nethu',
-          gender: 'Female',
-          photo: '',
-          funnyTitle: 'විකාර රැජින',
-          description:
-            'Nethushi කියන්නේ සෙට් එකේ ඉන්නකොට කාටවත් කම්මැලි හිතෙන්න දෙන්නේ නැති චරිතයක්. කිසිම හේතුවක් නැතුව එකපාරටම හිනාවෙන්න පටන් ගත්තම සෙට් එකේ අනිත් අයත් ඒකට එකතු වෙනවා. ඕනම serious වෙලාවක වුණත් Nethushiගේ අමුතු reaction එකක් නිසා මුළු තැනම comedy show එකක් වෙනවා! 😂',
-          personality: 'හැමවෙලේම හිනාවෙලා ඉන්න, ඕනම serious වෙලාවක විහිළුවක් කරන විනෝදකාමී චරිතය',
-          habits: 'හේතුවක් නැතුව හිනාවීම, කතා මැද්දේ අමුතුම facial reactions දීම',
-          awards: ['Best Random Laugh Award', 'Drama Queen of the Year'],
-          notes: 'සෙට් එකේ mood එක 100% fix කරන්න Nethushi හිටියම ඇති.',
-          createdAt: 1700000001000
-        },
-        {
-          id: 'friend-yashmika',
-          fullName: 'Yashmika',
-          nickname: 'Yashi',
-          gender: 'Male',
-          photo: '',
-          funnyTitle: 'ලොකු සීන් කොල්ලා',
-          description:
-            'Yashmika කියන්නේ සෙට් එකේ තමන්ගේම style එකක් තියෙන කොල්ලා. කොහේ ගියත් පොඩි ලොකු සීන් එකක් දාන්න අමතක කරන්නේ නැහැ. සමහර වෙලාවට වැඩක් කරන්න කලින්ම ඒක ගැන ලොකු announcement එකක් දෙනවා. හැබැයි සෙට් එකේ විනෝදයට Yashmika නැතුවම බැහැ. 😎',
-          personality: 'පොඩි ලොකු සීන් එකක් දාගෙන ඉන්න, හැබැයි යාළුවන්ට හරිම හිතවත් කොල්ලා',
-          habits: 'වැඩක් කරන්න කලින් ලොකු announcement දීම, හැමතැනම තමන්ගේම style එක maintain කිරීම',
-          awards: ['CEO of Loku Scene', 'Grand Announcement Champion'],
-          notes: 'කොච්චර ලොකු සීන් දැම්මත් අන්තිමට සෙට් එකේ වැඩවලට මුලින්ම ඉන්නේ මෙයා තමයි.',
-          createdAt: 1700000002000
-        },
-        {
-          id: 'friend-osadi',
-          fullName: 'Osadi',
-          nickname: 'Osa',
-          gender: 'Female',
-          photo: '',
-          funnyTitle: 'සෙට් එකේ පෙරේතයා',
-          description:
-            'Osadi ගැන කතා කරනකොට මුලින්ම මතක් වෙන්නේ කෑම! කොහේ හරි කෑම තියෙනවා කිව්වොත් මෙයාගේ අවධානය එකපාරටම ඒ පැත්තට යනවා. කෑම බෙදන වෙලාවට නම් Osadiගේ speed එක වෙනම level එකක්. යාළුවෝ එක්ක කෑම share කරනවා කියන එකත් මෙයාට වෙනම challenge එකක්! 😂',
-          personality: 'කෑම ගැන විශේෂ ආදරයක් තියෙන, හරිම විනෝදකාමී චරිතය',
-          habits: 'කෑම සුවඳ ආපු ගමන් අවධානය වෙනස් වීම, කෑම බෙදනකොට ultra-fast speed එක',
-          awards: ['Fastest Eater Alive', 'Master of Snacks'],
-          notes: 'Osadi ඉන්න තැනක කෑම පිඟානක් තියලා අහක බලන්න එපා!',
-          createdAt: 1700000003000
-        },
-        {
-          id: 'friend-erangi',
-          fullName: 'Erangi',
-          nickname: 'Era',
-          gender: 'Female',
-          photo: '',
-          funnyTitle: 'පොකට් ස්ටයිල් චරිතය',
-          description:
-            'Erangi කියන්නේ සෙට් එකේ අනිත් අයටත් අමතක නොවන අමුතු පුරුදු තියෙන කෙනෙක්. විශේෂයෙන් කලිසමේ පොකට් එක / ඉණ හරියට අත දාගෙන ඉන්න එයාගේ අමුතු ස්ටයිල් එක නිසා සෙට් එකේ විහිළුවට නිතරම මාතෘකාවක් වෙනවා. Erangi ආවොත් සාමාන්‍ය දවසක් වුණත් comedy episode එකක් වෙනවා! 😂',
-          personality: 'අමුතුම signature style එකක් තියෙන, සාමාන්‍ය දවසක් වුණත් comedy episode එකක් කරන චරිතය',
-          habits: 'කලිසමේ පොකට් එක / ඉණ හරියට අත දාගෙන signature pose එකකින් ඉඳීම',
-          awards: ['Signature Pose Legend', 'Walking Comedy Episode'],
-          notes: 'කොහේ ගියත් Erangiගේ ඒ signature pose එක නම් වරදින්නේ නැහැ.',
-          createdAt: 1700000004000
-        },
-        {
-          id: 'friend-manuli',
-          fullName: 'Manuli',
-          nickname: 'Manu',
-          gender: 'Female',
-          photo: '',
-          funnyTitle: 'බැනුම් මැෂිම',
-          description:
-            'Manuli කියන්නේ සෙට් එකේ නිල "බැනුම් මැෂිම". මොන දේ කළත් මොකක් හරි කියලා බයින්න දෙයක් හොයාගන්නවා. කවුරුහරි පොඩි වැරැද්දක් කළත් ඒක අල්ලගෙන දිගටම කියවනවා. සෙට් එකේ කවුරුත් නිහඬව ඉන්න වෙලාවක වුණත් එයාගේ බැනුමක් ඇහෙන්න තියෙනවා. හැබැයි ඒ බැනුම් නිසාම සෙට් එකේ විහිළු තවත් වැඩි වෙනවා! 😂',
-          personality: 'හැමදේටම මොකක් හරි කියලා බනින, හැබැයි යාළුවන්ට ගොඩක් ආදරේ චරිතය',
-          habits: 'පොඩි වැරැද්දක් අල්ලගෙන දිගටම කියවීම, නිහඬතාවය බිඳිමින් බැනුමක් පටන් ගැනීම',
-          awards: ['Non-Stop Banum Machine', 'Chief Complaint Officer'],
-          notes: 'Manuli බනින්නේ නැති දවසක් තිබුණොත් සෙට් එකම හිතන්නේ එයාට අසනීපයක් කියලා!',
-          createdAt: 1700000005000
-        }
+      /* ---- Quotes ---- */
+      const QUOTES = [
+        { text: '"මට බඩගිනි නෑ... හැබැයි ඕකෙන් කෑල්ලක් දෙන්න!"', author: '— Osadi (සෙට් එකේ පෙරේතයා)' },
+        { text: '"මම කලින්ම කිව්වනේ ඕක හරියන්නේ නෑ කියලා! දැන් ඉතින් විඳවපල්ලා!"', author: '— Manuli (බැනුම් මැෂිම)' },
+        { text: '"පොඩ්ඩක් ඉන්න, මේක මගේ style එකට කරන්න ඕන වැඩක්!"', author: '— Yashmika (ලොකු සීන් කොල්ලා)' },
+        { text: '"අනේ මන්දා මට නම් හිනා යනවා මේවා දැක්කම!"', author: '— Nethushi (විකාර රැජින)' },
+        { text: '"සාමාන්‍ය විදිහට හිටියොත් කිසි ගතියක් නෑනේ!"', author: '— Erangi (පොකට් ස්ටයිල් චරිතය)' },
+        { text: '"අයියෝ ඔච්චර serious වෙන්න එපා, පොඩ්ඩක් sweet වෙන්නකෝ!"', author: '— Shaini (හැමවෙලේම පැණි දෙන කෙනා)' }
       ];
 
-      const DEFAULT_CREATOR = {
-        name: 'KAPUTI Squad Admin',
-        role: 'Chief Chaos Architect & Meme Curator',
-        note: 'අපේ සෙට් එකේ පිස්සු වැඩ, බැනුම් සහ කෑම මතකයන් හැමදාම ජීවමානව තියාගන්න නිර්මාණය කළා.'
-      };
+      let quoteIdx = 0;
+      const heroQuoteText = document.getElementById('heroQuoteText');
+      const heroQuoteAuthor = document.getElementById('heroQuoteAuthor');
 
-      const SINHALA_JOKES = [
-        {
-          text: 'සෙට් එකේ ට්‍රිප් එකක් ප්ලෑන් කරද්දී: "මචං අපි උදේ 6ට පිටත් වෙමු!" — ඇත්තටම පිටත් වෙන්නේ උදේ 9.45ට, ඒකත් තව එක්කෙනෙක් "මම දැන් බහිනවා" කියලා message දැම්මට පස්සේ! 😂',
-          tag: '#SriLankanTiming'
-        },
-        {
-          text: 'Osadi ළඟට කෑම පැකට් එකක් ගෙනාවම: "මට නම් බඩගිනි නෑ, පොඩ්ඩක් කාලා බලන්නම්" කියලා අන්තිමට පැකට් එකේ ඉතුරු වෙන්නේ කොළේ විතරයි! 🍕',
-          tag: '#FoodieLogic'
-        },
-        {
-          text: 'Manuli බනින්න පටන් ගත්තම සෙට් එකේ අනිත් අය: "හරි හරි, තව විනාඩි 5කින් battery බහිනවා, එතකන් අහන් ඉමු!" 🔋😂',
-          tag: '#BanumMachine'
-        },
-        {
-          text: 'Yashmika වැඩක් කරන්න කලින් දෙන announcement එක ඇහුවම හිතෙන්නේ NASA එකෙන් රොකට් එකක් යවන්න හදනවා කියලා. බලද්දී කඩේට ගිහින් ප්ලේන්ටියක් බොන්න යන්නේ! 😎',
-          tag: '#LokuScene'
-        },
-        {
-          text: 'කවුරුහරි "මට රහසක් කියන්න තියෙනවා, කාටවත් කියන්න එපා" කිව්වොත්, ඒක ඊළඟ තත්පර 30 ඇතුළත KAPUTI සෙට් එකේ භාගයක් දැනගෙන ඉවරයි! 🤫',
-          tag: '#TopSecret'
-        },
-        {
-          text: 'Group photo එකක් ගන්න ගියාම: 10 දෙනෙක් ඉන්නවා නම් 10 දෙනාම හොඳට ඉන්න photo එකක් ගන්න NASA එකේ තාක්ෂණයවත් මදි! 📸',
-          tag: '#PhotoStruggle'
-        }
-      ];
-
-      const SQUAD_QUOTES = [
-        { quote: '"මට බඩගිනි නෑ... හැබැයි ඕකෙන් කෑල්ලක් දෙන්න!"', author: '— Osadi (සෙට් එකේ පෙරේතයා)' },
-        { quote: '"මම කලින්ම කිව්වනේ ඕක හරියන්නේ නෑ කියලා! දැන් ඉතින් විඳවපල්ලා!"', author: '— Manuli (බැනුම් මැෂිම)' },
-        { quote: '"පොඩ්ඩක් ඉන්න, මේක මගේ style එකට කරන්න ඕන වැඩක්!"', author: '— Yashmika (ලොකු සීන් කොල්ලා)' },
-        { quote: '"අනේ මන්දා මට නම් හිනා යනවා මේවා දැක්කම!"', author: '— Nethushi (විකාර රැජින)' },
-        { quote: '"සාමාන්‍ය විදිහට හිටියොත් කිසි ගතියක් නෑනේ!"', author: '— Erangi (පොකට් ස්ටයිල් චරිතය)' }
-      ];
-
-      const FUNNY_AWARDS_POOL = [
-        'ප්ලේන්ටියක් බොන්නත් ලොකු සීන් දාන සම්මානය 😎',
-        'කෑම සුවඳ කිලෝමීටර 5ක් ඈතින් අඳුනගන්නා සම්මානය 🍕',
-        'හේතුවක් නැතුව පැයක් හිනාවීමේ රන් පදක්කම 🤣',
-        'නොනවතින බැනුම් මැෂින් චැම්පියන් 📢',
-        'වෙලාවට එනවා කියලා පැය 2ක් පරක්කු වීමේ සම්මානය ⏰',
-        'Signature Pose එක වෙනස් නොකිරීමේ ගෞරව සම්මානය 🕺',
-        'Group Chat එකේ Seen කරලා Reply නොකිරීමේ ශූරතාව 📱',
-        'ඕනම serious ප්‍රශ්නයක් විහිළුවකට ගැනීමේ සම්මානය 🎭'
-      ];
-
-      const FUNNY_FACTS = [
-        'KAPUTI සෙට් එකේ ඕනෑම හමුවීමක් පටන් ගන්නේ "අද නම් ඉක්මනට ගෙදර යන්න ඕන" කියලා, ඉවර වෙන්නේ රෑ වෙලා!',
-        'කෑම බෙදන වෙලාවට Osadiගේ අතේ වේගය අධිවේගී මාර්ගයේ වාහනවලටත් වඩා වැඩියි.',
-        'Manuli බනින වචන ටික එකතු කළා නම් මේ වෙනකොට ශබ්දකෝෂ 3ක් ලියන්න තිබුණා.',
-        'Yashmika ලොකු සීන් එකක් දාන්නේ නැති දවසක් තිබුණොත් සෙට් එකම හිතන්නේ Wi-Fi වැඩ නැතුව ඇති කියලා.',
-        'Nethushi හිනාවෙන්න පටන් ගත්තම මොකක්ද විහිළුව කියලා දන්නේ නැති අයත් බඩ අල්ලගෙන හිනාවෙනවා.',
-        'Erangi කොහේ හිටගෙන හිටියත් එයාගේ signature pocket pose එක තප්පර 3ක් ඇතුළත activate වෙනවා.'
-      ];
-
-      const PICKER_VERDICTS = [
-        'අද දවසේ සෙට් එකටම තේ/කෑම අරන් දෙන්න ඕන කෙනා මෙයා තමයි! 🍕',
-        'අද දවසේ වැඩිපුරම පිස්සු නටන්න නියමිත චරිතය! 🤪',
-        'අද සෙට් එකේ නිල විනිසුරු සහ බැනුම් භාර නිලධාරියා! 📢',
-        'අද දවසේ ලොකුම සීන් එක දාන්න ඉන්න Superstar! 😎',
-        'අද සෙට් එකේ හිනා සාගරයට වගකියන්න ඕන කෙනා! 😂'
-      ];
-
-      /* ----------------------------------------------------------------------
-         2. APPLICATION STATE
-         ---------------------------------------------------------------------- */
-      let friends = [];
-      let creatorInfo = { ...DEFAULT_CREATOR };
-      let currentPhotoDataUrl = '';
-      let currentJokeIdx = 0;
-      let currentQuoteIdx = 0;
-      let lastGeneratedAward = null;
-      let pendingConfirmCallback = null;
-
-      /* ----------------------------------------------------------------------
-         3. DOM ELEMENTS CACHE
-         ---------------------------------------------------------------------- */
-      const el = {
-        friendsGrid: document.getElementById('friendsGrid'),
-        searchInput: document.getElementById('searchInput'),
-        filterSelect: document.getElementById('filterSelect'),
-        sortSelect: document.getElementById('sortSelect'),
-        resultsCountText: document.getElementById('resultsCountText'),
-        statTotalFriends: document.getElementById('statTotalFriends'),
-        statTotalAwards: document.getElementById('statTotalAwards'),
-
-        // Hero Quote
-        heroQuoteText: document.getElementById('heroQuoteText'),
-        heroQuoteAuthor: document.getElementById('heroQuoteAuthor'),
-        heroNextQuoteBtn: document.getElementById('heroNextQuoteBtn'),
-
-        // Funny Zone
-        jokeText: document.getElementById('jokeText'),
-        jokeTag: document.getElementById('jokeTag'),
-        nextJokeBtn: document.getElementById('nextJokeBtn'),
-        pickerStage: document.getElementById('pickerStage'),
-        pickedFriendName: document.getElementById('pickedFriendName'),
-        pickedFriendReason: document.getElementById('pickedFriendReason'),
-        pickFriendBtn: document.getElementById('pickFriendBtn'),
-        generatedAwardTitle: document.getElementById('generatedAwardTitle'),
-        generatedAwardRecipient: document.getElementById('generatedAwardRecipient'),
-        generateAwardBtn: document.getElementById('generateAwardBtn'),
-        saveAwardToFriendBtn: document.getElementById('saveAwardToFriendBtn'),
-        fzQuoteText: document.getElementById('fzQuoteText'),
-        fzQuoteSpeaker: document.getElementById('fzQuoteSpeaker'),
-        nextFzQuoteBtn: document.getElementById('nextFzQuoteBtn'),
-        funnyFactsGrid: document.getElementById('funnyFactsGrid'),
-
-        // Friend Modal
-        friendModal: document.getElementById('friendModal'),
-        friendModalTitle: document.getElementById('friendModalTitle'),
-        friendForm: document.getElementById('friendForm'),
-        friendIdInput: document.getElementById('friendIdInput'),
-        fullNameInput: document.getElementById('fullNameInput'),
-        nicknameInput: document.getElementById('nicknameInput'),
-        genderInput: document.getElementById('genderInput'),
-        funnyTitleInput: document.getElementById('funnyTitleInput'),
-        photoFileInput: document.getElementById('photoFileInput'),
-        photoPreviewBox: document.getElementById('photoPreviewBox'),
-        clearPhotoBtn: document.getElementById('clearPhotoBtn'),
-        descriptionInput: document.getElementById('descriptionInput'),
-        personalityInput: document.getElementById('personalityInput'),
-        habitsInput: document.getElementById('habitsInput'),
-        awardsInput: document.getElementById('awardsInput'),
-        notesInput: document.getElementById('notesInput'),
-
-        // Confirm Modal
-        confirmModal: document.getElementById('confirmModal'),
-        confirmModalTitle: document.getElementById('confirmModalTitle'),
-        confirmModalMessage: document.getElementById('confirmModalMessage'),
-        proceedConfirmBtn: document.getElementById('proceedConfirmBtn'),
-
-        // Creator Info & Modal
-        creatorNameDisplay: document.getElementById('creatorNameDisplay'),
-        creatorRoleDisplay: document.getElementById('creatorRoleDisplay'),
-        creatorNoteDisplay: document.getElementById('creatorNoteDisplay'),
-        creatorModal: document.getElementById('creatorModal'),
-        creatorForm: document.getElementById('creatorForm'),
-        creatorNameInput: document.getElementById('creatorNameInput'),
-        creatorRoleInput: document.getElementById('creatorRoleInput'),
-        creatorNoteInput: document.getElementById('creatorNoteInput'),
-
-        // Toast
-        toastContainer: document.getElementById('toastContainer')
-      };
-
-      /* ----------------------------------------------------------------------
-         4. STORAGE & UTILITIES
-         ---------------------------------------------------------------------- */
-      function loadState() {
-        try {
-          const savedFriends = localStorage.getItem(STORAGE_KEY_FRIENDS);
-          if (savedFriends) {
-            const parsed = JSON.parse(savedFriends);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              friends = parsed;
-            } else {
-              friends = structuredClone(DEFAULT_FRIENDS);
-              saveFriends();
-            }
-          } else {
-            friends = structuredClone(DEFAULT_FRIENDS);
-            saveFriends();
-          }
-        } catch (err) {
-          console.error('Failed to load friends from localStorage:', err);
-          friends = structuredClone(DEFAULT_FRIENDS);
-        }
-
-        try {
-          const savedCreator = localStorage.getItem(STORAGE_KEY_CREATOR);
-          if (savedCreator) {
-            creatorInfo = { ...DEFAULT_CREATOR, ...JSON.parse(savedCreator) };
-          }
-        } catch (err) {
-          console.error('Failed to load creator info:', err);
-        }
+      function renderQuote() {
+        const q = QUOTES[quoteIdx % QUOTES.length];
+        heroQuoteText.textContent = q.text;
+        heroQuoteAuthor.textContent = q.author;
       }
 
-      function saveFriends() {
-        try {
-          localStorage.setItem(STORAGE_KEY_FRIENDS, JSON.stringify(friends));
-        } catch (err) {
-          showToast('⚠️ Storage full! Try using smaller profile photos.');
-        }
-      }
+      document.getElementById('nextQuoteBtn').addEventListener('click', () => {
+        quoteIdx++;
+        renderQuote();
+      });
 
-      function saveCreator() {
-        try {
-          localStorage.setItem(STORAGE_KEY_CREATOR, JSON.stringify(creatorInfo));
-        } catch (err) {
-          console.error(err);
-        }
-      }
-
-      function escapeHTML(str) {
-        if (!str) return '';
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
-      }
-
-      function getInitials(name) {
-        if (!name) return '?';
-        return name
-          .trim()
-          .split(/\s+/)
-          .slice(0, 2)
-          .map(part => part[0].toUpperCase())
-          .join('');
-      }
-
-      function showToast(message) {
-        const toast = document.createElement('div');
-        toast.className = 'toast sinhala';
-        toast.textContent = message;
-        el.toastContainer.appendChild(toast);
-        setTimeout(() => {
-          toast.style.opacity = '0';
-          toast.style.transform = 'translateY(10px)';
-          toast.style.transition = '0.25s ease';
-          setTimeout(() => toast.remove(), 260);
-        }, 3200);
-      }
-
-      /* ----------------------------------------------------------------------
-         5. RENDERING FRIENDS, STATS & FILTERS
-         ---------------------------------------------------------------------- */
-      function updateStats() {
-        el.statTotalFriends.textContent = friends.length;
-        const totalAwards = friends.reduce((sum, f) => sum + (Array.isArray(f.awards) ? f.awards.length : 0), 0);
-        el.statTotalAwards.textContent = totalAwards;
-      }
-
-      function populateFilterOptions() {
-        const currentVal = el.filterSelect.value;
-        const uniqueTitles = [...new Set(friends.map(f => f.funnyTitle).filter(Boolean))];
-        el.filterSelect.innerHTML = `<option value="ALL">සියලුම චරිත (All Funny Titles)</option>`;
-        uniqueTitles.forEach(title => {
-          const opt = document.createElement('option');
-          opt.value = title;
-          opt.textContent = title;
-          el.filterSelect.appendChild(opt);
+      /* ---- Mobile menu ---- */
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const navLinks = document.getElementById('navLinks');
+      mobileBtn.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+          mobileBtn.setAttribute('aria-expanded', 'false');
         });
-        if (uniqueTitles.includes(currentVal)) {
-          el.filterSelect.value = currentVal;
-        }
-      }
+      });
 
-      function getFilteredAndSortedFriends() {
-        const query = el.searchInput.value.trim().toLowerCase();
-        const titleFilter = el.filterSelect.value;
-        const sortBy = el.sortSelect.value;
-
-        let list = friends.filter(friend => {
-          const matchesQuery =
-            !query ||
-            friend.fullName.toLowerCase().includes(query) ||
-            friend.nickname.toLowerCase().includes(query) ||
-            (friend.funnyTitle && friend.funnyTitle.toLowerCase().includes(query)) ||
-            (friend.personality && friend.personality.toLowerCase().includes(query));
-
-          const matchesTitle = titleFilter === 'ALL' || friend.funnyTitle === titleFilter;
-          return matchesQuery && matchesTitle;
-        });
-
-        switch (sortBy) {
-          case 'az':
-            list.sort((a, b) => a.fullName.localeCompare(b.fullName));
-            break;
-          case 'za':
-            list.sort((a, b) => b.fullName.localeCompare(a.fullName));
-            break;
-          case 'oldest':
-            list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
-            break;
-          case 'recent':
-          default:
-            list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-            break;
-        }
-
-        return list;
-      }
-
-      function renderFriends() {
-        updateStats();
-        populateFilterOptions();
-        const filtered = getFilteredAndSortedFriends();
-
-        el.resultsCountText.innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${friends.length}</strong> friends`;
-
-        if (filtered.length === 0) {
-          el.friendsGrid.innerHTML = `
-            <div class="empty-state">
-              <h3>😕 කවුරුවත් හමුවුණේ නැහැ!</h3>
-              <p class="sinhala">ඔබ සෙවූ නමට හෝ filter එකට ගැලපෙන යාළුවෙක් නැහැ. Search එක clear කරලා නැවත බලන්න.</p>
-              <button type="button" class="btn btn-secondary btn-sm" id="clearFiltersInlineBtn">Clear Search & Filters</button>
-            </div>
-          `;
-          const clearBtn = document.getElementById('clearFiltersInlineBtn');
-          if (clearBtn) {
-            clearBtn.addEventListener('click', () => {
-              el.searchInput.value = '';
-              el.filterSelect.value = 'ALL';
-              renderFriends();
-            });
-          }
-          return;
-        }
-
-        el.friendsGrid.innerHTML = filtered
-          .map(friend => {
-            const avatarMarkup = friend.photo
-              ? `<img src="${escapeHTML(friend.photo)}" alt="${escapeHTML(friend.fullName)}" class="avatar-img" />`
-              : `<div class="avatar-fallback" aria-hidden="true">${escapeHTML(getInitials(friend.fullName))}</div>`;
-
-            const genderTag = friend.gender
-              ? `<span class="nickname-badge">${escapeHTML(friend.gender)}</span>`
-              : '';
-
-            const awardsHtml =
-              Array.isArray(friend.awards) && friend.awards.length > 0
-                ? friend.awards.map(a => `<span class="award-chip sinhala">🏆 ${escapeHTML(a)}</span>`).join('')
-                : `<span class="detail-value">තවම සම්මාන නැත</span>`;
-
-            return `
-              <article class="friend-card" data-id="${escapeHTML(friend.id)}">
-                <div>
-                  <div class="card-top">
-                    <div class="avatar-ring">${avatarMarkup}</div>
-                    <div class="card-identity">
-                      <div class="card-name-row">
-                        <h3 class="card-name">${escapeHTML(friend.fullName)}</h3>
-                        <span class="nickname-badge">@${escapeHTML(friend.nickname)}</span>
-                        ${genderTag}
-                      </div>
-                      <div class="funny-title-badge">⚡ ${escapeHTML(friend.funnyTitle)}</div>
-                    </div>
-                  </div>
-
-                  <p class="card-description" style="margin-top:1rem;">${escapeHTML(friend.description)}</p>
-
-                  <div class="card-details" style="margin-top:1rem;">
-                    ${
-                      friend.personality
-                        ? `<div class="detail-item">
-                             <span class="detail-label">Personality</span>
-                             <span class="detail-value">${escapeHTML(friend.personality)}</span>
-                           </div>`
-                        : ''
-                    }
-                    ${
-                      friend.habits
-                        ? `<div class="detail-item">
-                             <span class="detail-label">Signature Habits</span>
-                             <span class="detail-value">${escapeHTML(friend.habits)}</span>
-                           </div>`
-                        : ''
-                    }
-                    <div class="detail-item">
-                      <span class="detail-label">Funny Awards</span>
-                      <div class="awards-wrap">${awardsHtml}</div>
-                    </div>
-                    ${
-                      friend.notes
-                        ? `<div class="special-note-box">📝 ${escapeHTML(friend.notes)}</div>`
-                        : ''
-                    }
-                  </div>
-                </div>
-
-                <div class="card-actions">
-                  <button type="button" class="btn btn-secondary btn-sm edit-friend-btn" data-id="${escapeHTML(friend.id)}">
-                    ✎ Edit
-                  </button>
-                  <button type="button" class="btn btn-danger btn-sm delete-friend-btn" data-id="${escapeHTML(friend.id)}">
-                    🗑 Delete
-                  </button>
-                </div>
-              </article>
-            `;
-          })
-          .join('');
-      }
-
-      /* ----------------------------------------------------------------------
-         6. ADD / EDIT / DELETE MODALS & IMAGE COMPRESSION
-         ---------------------------------------------------------------------- */
-      function updatePhotoPreview(photoUrl, nameFallback) {
-        if (photoUrl) {
-          el.photoPreviewBox.innerHTML = `<img src="${escapeHTML(photoUrl)}" alt="Preview" />`;
-        } else {
-          el.photoPreviewBox.textContent = getInitials(nameFallback || '?');
-        }
-      }
-
-      function openFriendModal(friend = null) {
-        el.friendForm.reset();
-        if (friend) {
-          el.friendModalTitle.textContent = `Edit Profile: ${friend.fullName}`;
-          el.friendIdInput.value = friend.id;
-          el.fullNameInput.value = friend.fullName;
-          el.nicknameInput.value = friend.nickname;
-          el.genderInput.value = friend.gender || '';
-          el.funnyTitleInput.value = friend.funnyTitle;
-          el.descriptionInput.value = friend.description;
-          el.personalityInput.value = friend.personality || '';
-          el.habitsInput.value = friend.habits || '';
-          el.awardsInput.value = Array.isArray(friend.awards) ? friend.awards.join(', ') : '';
-          el.notesInput.value = friend.notes || '';
-          currentPhotoDataUrl = friend.photo || '';
-          updatePhotoPreview(currentPhotoDataUrl, friend.fullName);
-        } else {
-          el.friendModalTitle.textContent = 'අලුත් යාළුවෙක් එකතු කරන්න';
-          el.friendIdInput.value = '';
-          currentPhotoDataUrl = '';
-          updatePhotoPreview('', '?');
-        }
-        el.friendModal.classList.add('open');
-        el.fullNameInput.focus();
-      }
-
-      function closeFriendModal() {
-        el.friendModal.classList.remove('open');
-      }
-
-      // Compress uploaded image via canvas so localStorage stays lightweight
-      function handlePhotoUpload(e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = event => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            const maxDim = 260;
-            let w = img.width;
-            let h = img.height;
-            if (w > h) {
-              if (w > maxDim) {
-                h = Math.round((h * maxDim) / w);
-                w = maxDim;
-              }
-            } else {
-              if (h > maxDim) {
-                w = Math.round((w * maxDim) / h);
-                h = maxDim;
-              }
-            }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            currentPhotoDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-            updatePhotoPreview(currentPhotoDataUrl, el.fullNameInput.value);
-          };
-          img.src = event.target.result;
-        };
-        reader.readAsDataURL(file);
-      }
-
-      function handleFriendFormSubmit(e) {
-        e.preventDefault();
-        const id = el.friendIdInput.value.trim();
-        const fullName = el.fullNameInput.value.trim();
-        const nickname = el.nicknameInput.value.trim();
-        const gender = el.genderInput.value;
-        const funnyTitle = el.funnyTitleInput.value.trim();
-        const description = el.descriptionInput.value.trim();
-        const personality = el.personalityInput.value.trim();
-        const habits = el.habitsInput.value.trim();
-        const awards = el.awardsInput.value
-          .split(',')
-          .map(s => s.trim())
-          .filter(Boolean);
-        const notes = el.notesInput.value.trim();
-
-        if (!fullName || !nickname || !funnyTitle || !description) {
-          showToast('⚠️ කරුණාකර අත්‍යවශ්‍ය තොරතුරු සියල්ල පුරවන්න.');
-          return;
-        }
-
-        if (id) {
-          const idx = friends.findIndex(f => f.id === id);
-          if (idx !== -1) {
-            friends[idx] = {
-              ...friends[idx],
-              fullName,
-              nickname,
-              gender,
-              photo: currentPhotoDataUrl,
-              funnyTitle,
-              description,
-              personality,
-              habits,
-              awards,
-              notes
-            };
-            showToast(`✅ ${fullName}ගේ විස්තර update කළා!`);
-          }
-        } else {
-          const newFriend = {
-            id: 'friend-' + Date.now(),
-            fullName,
-            nickname,
-            gender,
-            photo: currentPhotoDataUrl,
-            funnyTitle,
-            description,
-            personality,
-            habits,
-            awards,
-            notes,
-            createdAt: Date.now()
-          };
-          friends.unshift(newFriend);
-          showToast(`🎉 ${fullName} KAPUTI සෙට් එකට එකතු වුණා!`);
-        }
-
-        saveFriends();
-        renderFriends();
-        closeFriendModal();
-      }
-
-      function openConfirmModal(title, message, onConfirm) {
-        el.confirmModalTitle.textContent = title;
-        el.confirmModalMessage.textContent = message;
-        pendingConfirmCallback = onConfirm;
-        el.confirmModal.classList.add('open');
-      }
-
-      function closeConfirmModal() {
-        el.confirmModal.classList.remove('open');
-        pendingConfirmCallback = null;
-      }
-
-      function promptDeleteFriend(id) {
-        const target = friends.find(f => f.id === id);
-        if (!target) return;
-        openConfirmModal(
-          'Delete Friend Profile?',
-          `ඔබට ඇත්තටම "${target.fullName}" (${target.nickname}) KAPUTI සෙට් එකෙන් ඉවත් කිරීමට අවශ්‍යද?`,
-          () => {
-            friends = friends.filter(f => f.id !== id);
-            saveFriends();
-            renderFriends();
-            showToast(`🗑 ${target.fullName} ඉවත් කරන ලදී.`);
-          }
-        );
-      }
-
-      /* ----------------------------------------------------------------------
-         7. JSON EXPORT, IMPORT & RESET
-         ---------------------------------------------------------------------- */
-      function exportFriendsJson() {
-        const dataStr = JSON.stringify(friends, null, 2);
-        const blob = new Blob([dataStr], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `kaputi-friends-backup-${new Date().toISOString().slice(0, 10)}.json`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        showToast('⬇ JSON backup file එක download වුණා!');
-      }
-
-      function importFriendsJson(e) {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = evt => {
-          try {
-            const imported = JSON.parse(evt.target.result);
-            if (!Array.isArray(imported)) throw new Error('Invalid format');
-            const sanitized = imported
-              .filter(item => item && item.fullName && item.nickname)
-              .map((item, index) => ({
-                id: item.id || `imported-${Date.now()}-${index}`,
-                fullName: String(item.fullName),
-                nickname: String(item.nickname),
-                gender: item.gender ? String(item.gender) : '',
-                photo: item.photo ? String(item.photo) : '',
-                funnyTitle: item.funnyTitle ? String(item.funnyTitle) : 'KAPUTI Member',
-                description: item.description ? String(item.description) : '',
-                personality: item.personality ? String(item.personality) : '',
-                habits: item.habits ? String(item.habits) : '',
-                awards: Array.isArray(item.awards) ? item.awards.map(String) : [],
-                notes: item.notes ? String(item.notes) : '',
-                createdAt: item.createdAt || Date.now() + index
-              }));
-
-            if (sanitized.length === 0) {
-              showToast('⚠️ Valid friend profiles හමුවුණේ නැහැ.');
-              return;
-            }
-
-            friends = sanitized;
-            saveFriends();
-            renderFriends();
-            showToast(`✅ යාළුවන් ${friends.length} දෙනෙක් සාර්ථකව import කළා!`);
-          } catch (err) {
-            showToast('❌ Invalid JSON file! කරුණාකර නිවැරදි KAPUTI JSON file එකක් තෝරන්න.');
-          }
-          e.target.value = '';
-        };
-        reader.readAsText(file);
-      }
-
-      /* ----------------------------------------------------------------------
-         8. FUNNY ZONE & QUOTES INTERACTIVITY
-         ---------------------------------------------------------------------- */
-      function renderHeroQuote() {
-        const item = SQUAD_QUOTES[currentQuoteIdx % SQUAD_QUOTES.length];
-        el.heroQuoteText.textContent = item.quote;
-        el.heroQuoteAuthor.textContent = item.author;
-        el.fzQuoteText.textContent = item.quote;
-        el.fzQuoteSpeaker.textContent = item.author;
-      }
-
-      function renderJoke() {
-        const joke = SINHALA_JOKES[currentJokeIdx % SINHALA_JOKES.length];
-        el.jokeText.textContent = joke.text;
-        el.jokeTag.textContent = joke.tag;
-      }
-
-      function runRandomFriendPicker() {
-        if (friends.length === 0) {
-          el.pickedFriendName.textContent = 'මුලින්ම යාළුවෙක් Add කරන්න!';
-          el.pickedFriendReason.textContent = '';
-          return;
-        }
-
-        el.pickerStage.classList.add('shuffling');
-        el.pickFriendBtn.disabled = true;
-
-        let ticks = 0;
-        const maxTicks = 12;
-        const interval = setInterval(() => {
-          const temp = friends[Math.floor(Math.random() * friends.length)];
-          el.pickedFriendName.textContent = `🎰 ${temp.fullName} (${temp.nickname})...`;
-          el.pickedFriendReason.textContent = temp.funnyTitle;
-          ticks++;
-
-          if (ticks >= maxTicks) {
-            clearInterval(interval);
-            el.pickerStage.classList.remove('shuffling');
-            el.pickFriendBtn.disabled = false;
-
-            const winner = friends[Math.floor(Math.random() * friends.length)];
-            const verdict = PICKER_VERDICTS[Math.floor(Math.random() * PICKER_VERDICTS.length)];
-            el.pickedFriendName.textContent = `🎉 ${winner.fullName} (@${winner.nickname}) — "${winner.funnyTitle}"`;
-            el.pickedFriendReason.textContent = verdict;
-          }
-        }, 75);
-      }
-
-      function generateFunnyAward() {
-        if (friends.length === 0) {
-          el.generatedAwardTitle.textContent = 'සම්මාන දෙන්න යාළුවෝ නැහැ!';
-          return;
-        }
-        const recipient = friends[Math.floor(Math.random() * friends.length)];
-        const awardName = FUNNY_AWARDS_POOL[Math.floor(Math.random() * FUNNY_AWARDS_POOL.length)];
-        lastGeneratedAward = { friendId: recipient.id, friendName: recipient.fullName, awardName };
-
-        el.generatedAwardTitle.textContent = `🏆 "${awardName}"`;
-        el.generatedAwardRecipient.textContent = `හිමිකරු: ${recipient.fullName} (@${recipient.nickname})`;
-        el.saveAwardToFriendBtn.disabled = false;
-      }
-
-      function assignGeneratedAwardToFriend() {
-        if (!lastGeneratedAward) return;
-        const idx = friends.findIndex(f => f.id === lastGeneratedAward.friendId);
-        if (idx === -1) return;
-
-        if (!Array.isArray(friends[idx].awards)) {
-          friends[idx].awards = [];
-        }
-        friends[idx].awards.push(lastGeneratedAward.awardName);
-        saveFriends();
-        renderFriends();
-        el.saveAwardToFriendBtn.disabled = true;
-        showToast(`🏆 "${lastGeneratedAward.friendName}" ගේ profile එකට සම්මානය එකතු කළා!`);
-      }
-
-      function renderFunnyFacts() {
-        el.funnyFactsGrid.innerHTML = FUNNY_FACTS.map(
-          (fact, i) => `
-            <div class="fact-pill-card">
-              <span class="fact-num">FACT #0${i + 1}</span>
-              <p class="fact-text">${escapeHTML(fact)}</p>
-            </div>
-          `
-        ).join('');
-      }
-
-      /* ----------------------------------------------------------------------
-         9. CREATOR INFO RENDER & EDIT
-         ---------------------------------------------------------------------- */
-      function renderCreatorInfo() {
-        el.creatorNameDisplay.textContent = creatorInfo.name;
-        el.creatorRoleDisplay.textContent = creatorInfo.role;
-        el.creatorNoteDisplay.textContent = creatorInfo.note;
-      }
-
-      /* ----------------------------------------------------------------------
-         10. EVENT LISTENERS BINDING
-         ---------------------------------------------------------------------- */
-      function bindEvents() {
-        // Mobile Menu
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navLinks = document.getElementById('navLinks');
-        mobileMenuBtn.addEventListener('click', () => {
-          const isOpen = navLinks.classList.toggle('open');
-          mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
-        });
-        navLinks.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => {
-            navLinks.classList.remove('open');
-            mobileMenuBtn.setAttribute('aria-expanded', 'false');
-          });
-        });
-
-        // Open Add Friend Modal
-        document.getElementById('navAddFriendBtn').addEventListener('click', () => openFriendModal(null));
-        document.getElementById('mainAddFriendBtn').addEventListener('click', () => openFriendModal(null));
-
-        // Close Friend Modal
-        document.getElementById('closeFriendModalBtn').addEventListener('click', closeFriendModal);
-        document.getElementById('cancelFriendModalBtn').addEventListener('click', closeFriendModal);
-        el.friendModal.addEventListener('click', e => {
-          if (e.target === el.friendModal) closeFriendModal();
-        });
-
-        // Photo Upload & Preview
-        el.photoFileInput.addEventListener('change', handlePhotoUpload);
-        el.clearPhotoBtn.addEventListener('click', () => {
-          currentPhotoDataUrl = '';
-          el.photoFileInput.value = '';
-          updatePhotoPreview('', el.fullNameInput.value);
-        });
-        el.fullNameInput.addEventListener('input', () => {
-          if (!currentPhotoDataUrl) {
-            updatePhotoPreview('', el.fullNameInput.value);
-          }
-        });
-
-        // Submit Friend Form
-        el.friendForm.addEventListener('submit', handleFriendFormSubmit);
-
-        // Event Delegation for Edit & Delete buttons on Cards
-        el.friendsGrid.addEventListener('click', e => {
-          const editBtn = e.target.closest('.edit-friend-btn');
-          if (editBtn) {
-            const friend = friends.find(f => f.id === editBtn.dataset.id);
-            if (friend) openFriendModal(friend);
-            return;
-          }
-          const deleteBtn = e.target.closest('.delete-friend-btn');
-          if (deleteBtn) {
-            promptDeleteFriend(deleteBtn.dataset.id);
-          }
-        });
-
-        // Search, Filter & Sort
-        el.searchInput.addEventListener('input', renderFriends);
-        el.filterSelect.addEventListener('change', renderFriends);
-        el.sortSelect.addEventListener('change', renderFriends);
-
-        // JSON Export / Import / Reset
-        document.getElementById('exportJsonBtn').addEventListener('click', exportFriendsJson);
-        document.getElementById('importJsonInput').addEventListener('change', importFriendsJson);
-        document.getElementById('resetDataBtn').addEventListener('click', () => {
-          openConfirmModal(
-            'Reset to Original Friends?',
-            'මෙමගින් ඔබ කළ වෙනස්කම් ඉවත් වී මුල් යාළුවන් 5 දෙනා (Nethushi, Yashmika, Osadi, Erangi, Manuli) නැවත load වේ. ඉදිරියට යන්නද?',
-            () => {
-              friends = structuredClone(DEFAULT_FRIENDS);
-              saveFriends();
-              el.searchInput.value = '';
-              el.filterSelect.value = 'ALL';
-              renderFriends();
-              showToast('↺ මුල් යාළුවන් 5 දෙනා නැවත load කළා!');
-            }
-          );
-        });
-
-        // Confirm Modal Controls
-        document.getElementById('closeConfirmModalBtn').addEventListener('click', closeConfirmModal);
-        document.getElementById('cancelConfirmBtn').addEventListener('click', closeConfirmModal);
-        el.confirmModal.addEventListener('click', e => {
-          if (e.target === el.confirmModal) closeConfirmModal();
-        });
-        el.proceedConfirmBtn.addEventListener('click', () => {
-          if (typeof pendingConfirmCallback === 'function') {
-            pendingConfirmCallback();
-          }
-          closeConfirmModal();
-        });
-
-        // Hero & Funny Zone Buttons
-        el.heroNextQuoteBtn.addEventListener('click', () => {
-          currentQuoteIdx = (currentQuoteIdx + 1) % SQUAD_QUOTES.length;
-          renderHeroQuote();
-        });
-        el.nextFzQuoteBtn.addEventListener('click', () => {
-          currentQuoteIdx = (currentQuoteIdx + 1) % SQUAD_QUOTES.length;
-          renderHeroQuote();
-        });
-        el.nextJokeBtn.addEventListener('click', () => {
-          currentJokeIdx = (currentJokeIdx + 1) % SINHALA_JOKES.length;
-          renderJoke();
-        });
-        el.pickFriendBtn.addEventListener('click', runRandomFriendPicker);
-        el.generateAwardBtn.addEventListener('click', generateFunnyAward);
-        el.saveAwardToFriendBtn.addEventListener('click', assignGeneratedAwardToFriend);
-
-        // Creator Info Modal
-        document.getElementById('editCreatorBtn').addEventListener('click', () => {
-          el.creatorNameInput.value = creatorInfo.name;
-          el.creatorRoleInput.value = creatorInfo.role;
-          el.creatorNoteInput.value = creatorInfo.note;
-          el.creatorModal.classList.add('open');
-        });
-        const closeCreatorModal = () => el.creatorModal.classList.remove('open');
-        document.getElementById('closeCreatorModalBtn').addEventListener('click', closeCreatorModal);
-        document.getElementById('cancelCreatorModalBtn').addEventListener('click', closeCreatorModal);
-        el.creatorModal.addEventListener('click', e => {
-          if (e.target === el.creatorModal) closeCreatorModal();
-        });
-        el.creatorForm.addEventListener('submit', e => {
-          e.preventDefault();
-          creatorInfo = {
-            name: el.creatorNameInput.value.trim() || DEFAULT_CREATOR.name,
-            role: el.creatorRoleInput.value.trim() || DEFAULT_CREATOR.role,
-            note: el.creatorNoteInput.value.trim() || DEFAULT_CREATOR.note
-          };
-          saveCreator();
-          renderCreatorInfo();
-          closeCreatorModal();
-          showToast('✅ Creator information updated!');
-        });
-
-        // Escape key closes active modals
-        document.addEventListener('keydown', e => {
-          if (e.key === 'Escape') {
-            closeFriendModal();
-            closeConfirmModal();
-            closeCreatorModal();
-          }
-        });
-      }
-
-      /* ----------------------------------------------------------------------
-         11. INITIALIZE APP
-         ---------------------------------------------------------------------- */
-      function init() {
-        loadState();
-        renderFriends();
-        renderHeroQuote();
-        renderJoke();
-        renderFunnyFacts();
-        renderCreatorInfo();
-        bindEvents();
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
+      /* ---- Init ---- */
+      renderQuote();
     })();
   </script>
 </body>
