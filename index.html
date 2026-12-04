@@ -1,80 +1,869 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="si" class="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111318">
-<title>KAPUTI | කපුටු සමාජය</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800;900&display=swap');
-:root{--bg:#111318;--panel:#1d2028;--ink:#f5f2e9;--muted:#b8bac2;--lime:#c8f169;--orange:#ff9b65}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans Sinhala',system-ui,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #ffffff18}
-.logo{font-family:system-ui,sans-serif;font-size:1.35rem;font-weight:950;letter-spacing:.16em}.logo span{color:var(--lime)}
-nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:.88rem}nav a:hover{color:var(--lime)}
-.hero{padding:70px 7%;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;max-width:1400px;margin:auto}
-.kicker{color:var(--lime);font-size:.82rem;font-weight:800;letter-spacing:.08em}
-h1{font-size:clamp(2.8rem,7vw,6rem);line-height:1.2;letter-spacing:-.06em;margin:18px 0}
-h1 em{font-style:normal;color:var(--lime)}.intro{color:var(--muted);font-size:1rem;line-height:2;max-width:540px}
-.cta{display:inline-block;background:var(--lime);color:#171a14;text-decoration:none;font-weight:900;padding:13px 22px;border-radius:999px;margin-top:14px}
-.hero-art{background:radial-gradient(circle at 50% 45%,#414954,#20242c 58%,#171a20);border:1px solid #ffffff17;border-radius:28px;min-height:340px;display:grid;place-items:center;position:relative;overflow:hidden}
-.hero-art:after{content:"කාක්! කාක්!";position:absolute;right:7%;top:10%;font-weight:900;color:var(--lime);font-size:1.1rem;transform:rotate(8deg)}
-.crow{width:min(90%,420px);filter:drop-shadow(0 24px 22px #0008)}
-section{padding:48px 7%;max-width:1400px;margin:auto}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:24px}
-h2{font-size:clamp(1.8rem,4vw,3rem);margin:8px 0}.head p{color:var(--muted);line-height:1.9;max-width:420px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.card{background:var(--panel);border:1px solid #ffffff15;border-radius:20px;padding:16px;transition:.2s}.card:hover{transform:translateY(-5px);border-color:#c8f16988}
-.art{height:180px;background:#292e38;border-radius:14px;display:grid;place-items:center;overflow:hidden}.art svg{width:95%;height:95%}
-.card h3{font-size:1.08rem;margin:15px 0 7px;color:var(--lime)}.card p{font-size:.88rem;color:var(--muted);line-height:1.9;margin:0}
-.tag{display:inline-block;margin-top:12px;color:var(--orange);font-size:.75rem;font-weight:800}
-.quote{margin:45px 7%;padding:36px 24px;border-radius:24px;background:var(--lime);color:#171a14;text-align:center}
-.quote p{font-size:clamp(1.3rem,3.4vw,2.5rem);font-weight:900;line-height:1.6;margin:0}.quote small{display:block;margin-top:10px;font-weight:800}
-footer{padding:26px 7%;border-top:1px solid #ffffff18;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8rem}
-@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{min-height:280px}.head{display:block}nav a{margin-left:10px;font-size:.78rem}}
-@media(max-width:480px){header{padding:17px 5%}.hero,section{padding-left:5%;padding-right:5%}.grid{grid-template-columns:1fr}.quote{margin:32px 5%}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0c0f">
+  <title>KAPUTI | අපේ සෙට් එකේ පිස්සු වැඩ</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Design Tokens ===== */
+    :root {
+      --bg: #0b0c0f;
+      --bg-card: #121318;
+      --bg-elevated: #1d2029;
+      --border: rgba(255,255,255,0.08);
+      --border-lime: rgba(163,255,18,0.35);
+      --lime: #a3ff12;
+      --lime-dim: #84cc16;
+      --lime-glow: rgba(163,255,18,0.16);
+      --danger: #ff4d5e;
+      --danger-bg: rgba(255,77,94,0.12);
+      --text: #f8fafc;
+      --text-2: #9ca3af;
+      --text-3: #6b7280;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-pill: 9999px;
+      --font-sans: 'Plus Jakarta Sans','Noto Sans Sinhala',system-ui,sans-serif;
+      --font-display: 'Space Grotesk','Noto Sans Sinhala',sans-serif;
+      --font-sinhala: 'Noto Sans Sinhala','Plus Jakarta Sans',sans-serif;
+      --tr-fast: 0.18s cubic-bezier(0.25,0.8,0.25,1);
+      --tr-smooth: 0.32s cubic-bezier(0.16,1,0.3,1);
+    }
+
+    /* ===== Reset & Base ===== */
+    *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(163,255,18,0.07) 0%, transparent 38%),
+        radial-gradient(circle at 85% 30%, rgba(132,204,22,0.05) 0%, transparent 42%);
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+
+    a { color: inherit; }
+
+    button:focus-visible, a:focus-visible {
+      outline: 2px solid var(--lime);
+      outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #070709; }
+    ::-webkit-scrollbar-thumb { background: #272a35; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--lime-dim); }
+
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    .sinhala { font-family: var(--font-sinhala); }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11,12,15,0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      gap: 1rem;
+    }
+
+    .brand { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--text); }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--lime) 0%, #65a30d 100%);
+      color: #070709;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 0 20px rgba(163,255,18,0.3);
+      flex-shrink: 0;
+    }
+
+    .brand-text { display: flex; flex-direction: column; }
+    .brand-name { font-family: var(--font-display); font-weight: 800; font-size: 1.35rem; letter-spacing: 0.06em; line-height: 1.1; }
+    .brand-tag { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--lime); font-weight: 700; }
+
+    .nav-links { display: flex; align-items: center; gap: 0.35rem; }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--text-2);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-pill);
+      transition: var(--tr-fast);
+    }
+
+    .nav-link:hover, .nav-link.active { color: var(--text); background: rgba(255,255,255,0.06); }
+
+    .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+
+    .mobile-menu-btn {
+      display: none;
+      padding: 0.55rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        background: #101116;
+        border-bottom: 1px solid var(--border);
+        padding: 1rem;
+        gap: 0.5rem;
+      }
+      .nav-links.open { display: flex; }
+      .nav-link { width: 100%; text-align: center; padding: 0.75rem; }
+      .mobile-menu-btn { display: inline-flex; }
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: var(--tr-fast);
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--lime);
+      color: #070709;
+      box-shadow: 0 4px 18px rgba(163,255,18,0.25);
+    }
+    .btn-primary:hover { background: #b5ff3b; transform: translateY(-2px); box-shadow: 0 6px 24px rgba(163,255,18,0.38); }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--border-lime); background: #242834; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-2);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { color: var(--text); border-color: rgba(255,255,255,0.22); background: rgba(255,255,255,0.04); }
+
+    .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.8rem; }
+
+    /* ===== Hero ===== */
+    .hero { padding: 4.5rem 0 3.5rem; }
+
+    .hero-card {
+      background: linear-gradient(145deg, rgba(22,24,31,0.9) 0%, rgba(13,14,18,0.95) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(163,255,18,0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-card { padding: 2rem 1.4rem; }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: var(--radius-pill);
+      background: var(--lime-glow);
+      border: 1px solid var(--border-lime);
+      color: var(--lime);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 10px var(--lime);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 4.6rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.02;
+      margin-bottom: 0.75rem;
+      background: linear-gradient(180deg, #ffffff 30%, #a3ff12 130%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-family: var(--font-sinhala);
+      font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+      font-weight: 700;
+      color: var(--lime);
+      margin-bottom: 1rem;
+    }
+
+    .hero-desc { color: var(--text-2); font-size: 1rem; max-width: 60ch; margin-bottom: 1.85rem; }
+
+    .hero-cta-group { display: flex; flex-wrap: wrap; gap: 0.85rem; }
+
+    .hero-side { display: flex; flex-direction: column; gap: 1.1rem; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+
+    .stat-box {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1rem 0.85rem;
+      text-align: center;
+      transition: var(--tr-fast);
+    }
+    .stat-box:hover { border-color: var(--border-lime); transform: translateY(-2px); }
+
+    .stat-number { font-family: var(--font-display); font-size: 1.85rem; font-weight: 800; color: var(--lime); line-height: 1.1; }
+    .stat-label { font-size: 0.75rem; color: var(--text-2); margin-top: 0.25rem; font-weight: 600; }
+
+    .hero-quote-box {
+      background: #0d0e12;
+      border: 1px solid var(--border-lime);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+      position: relative;
+    }
+
+    .quote-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.65rem; }
+    .quote-tag { font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--lime); }
+    .hero-quote-text { font-family: var(--font-sinhala); font-size: 0.98rem; color: var(--text); line-height: 1.65; min-height: 3.3rem; }
+    .hero-quote-author { margin-top: 0.6rem; font-size: 0.82rem; color: var(--text-3); font-weight: 600; }
+
+    /* ===== Sections ===== */
+    .section { padding: 3.5rem 0; }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .section-title { font-family: var(--font-display); font-size: clamp(1.75rem, 3vw, 2.35rem); font-weight: 800; line-height: 1.2; }
+    .section-sub { color: var(--text-2); font-size: 0.95rem; margin-top: 0.35rem; }
+
+    /* ===== Friends Grid ===== */
+    .friends-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 420px) {
+      .friends-grid { grid-template-columns: 1fr; }
+    }
+
+    .friend-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.15rem;
+      transition: var(--tr-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .friend-card:hover {
+      background: #181a21;
+      border-color: var(--border-lime);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 38px rgba(0,0,0,0.45);
+    }
+
+    .card-top { display: flex; align-items: center; gap: 1rem; }
+
+    .avatar-ring {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, var(--lime), #3f6212);
+      flex-shrink: 0;
+    }
+
+    .avatar-img, .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #181b23;
+    }
+
+    .avatar-fallback {
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.35rem;
+      color: var(--lime);
+    }
+
+    .card-identity { min-width: 0; flex: 1; }
+
+    .card-name-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .card-name { font-size: 1.25rem; font-weight: 800; color: var(--text); line-height: 1.2; }
+
+    .nickname-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.18rem 0.6rem;
+      border-radius: var(--radius-pill);
+      background: rgba(255,255,255,0.07);
+      color: var(--text-2);
+    }
+
+    .funny-title-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-top: 0.4rem;
+      padding: 0.26rem 0.75rem;
+      border-radius: var(--radius-pill);
+      background: var(--lime-glow);
+      border: 1px solid var(--border-lime);
+      color: var(--lime);
+      font-family: var(--font-sinhala);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .card-description {
+      font-family: var(--font-sinhala);
+      font-size: 0.93rem;
+      color: #d1d5db;
+      line-height: 1.7;
+      background: rgba(0,0,0,0.25);
+      padding: 0.9rem 1rem;
+      border-radius: var(--radius-md);
+      border-left: 3px solid var(--lime);
+    }
+
+    .card-details { display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.85rem; }
+    .detail-item { display: flex; flex-direction: column; gap: 0.15rem; }
+    .detail-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-3); font-weight: 700; }
+    .detail-value { font-family: var(--font-sinhala); color: var(--text-2); line-height: 1.5; }
+
+    .awards-wrap { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.2rem; }
+
+    .award-chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.24rem 0.65rem;
+      border-radius: var(--radius-pill);
+      background: rgba(163,255,18,0.08);
+      border: 1px solid rgba(163,255,18,0.22);
+      color: #d9f99d;
+    }
+
+    .special-note-box {
+      font-family: var(--font-sinhala);
+      font-size: 0.82rem;
+      color: var(--text-2);
+      background: rgba(255,255,255,0.03);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px dashed rgba(255,255,255,0.12);
+    }
+
+    /* ===== Quote Banner ===== */
+    .quote-banner {
+      margin: 3.5rem 0;
+      padding: 2.5rem 1.5rem;
+      border-radius: var(--radius-lg);
+      background: var(--lime);
+      color: #171a14;
+      text-align: center;
+    }
+
+    .quote-banner p {
+      font-family: var(--font-sinhala);
+      font-size: clamp(1.3rem, 3.4vw, 2.2rem);
+      font-weight: 900;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .quote-banner small { display: block; margin-top: 0.75rem; font-weight: 800; font-size: 0.85rem; }
+
+    /* ===== Footer ===== */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 2.25rem 0;
+      margin-top: 2rem;
+      text-align: center;
+      color: var(--text-3);
+      font-size: 0.85rem;
+    }
+
+    .footer strong { color: var(--lime); }
+  </style>
 </head>
 <body>
-<header>
-  <div class="logo">KAPU<span>TI</span></div>
-  <nav><a href="#crew">කපුටෝ</a><a href="#about">අපි ගැන</a></nav>
-</header>
-<main>
-<section class="hero">
-  <div>
-    <div class="kicker">🐦 කපුටු සමාජයට සාදරයෙන් පිළිගනිමු!</div>
-    <h1>අපි කපුටෝ...<br><em>වැඩ නම් පිස්සු!</em></h1>
-    <p class="intro">කෑමක් දැක්කොත් ඉවරයි! කාක් කාක් ගගා වටේ යන, පොඩි දේටත් ලොකු සීන් දාන අපේ කපුටු සෙට් එක හඳුනාගන්න. මේක තමයි KAPUTI ලෝකය! 😂</p>
-    <a class="cta" href="#crew">අපේ සෙට් එක බලන්න ↓</a>
-  </div>
-  <div class="hero-art">
-    <svg class="crow" viewBox="0 0 500 390" role="img" aria-label="අව් කණ්ණාඩි දාගත් විහිළු කපුටෙක්">
-      <ellipse cx="250" cy="340" rx="155" ry="20" fill="#090b10" opacity=".35"/>
-      <path d="M125 290 Q90 185 170 125 Q260 65 340 145 Q410 220 355 310Z" fill="#171a22" stroke="#080a0e" stroke-width="8"/>
-      <path d="M160 280 Q250 180 355 260 Q315 330 200 316Z" fill="#292e39"/>
-      <circle cx="280" cy="125" r="91" fill="#171a22" stroke="#080a0e" stroke-width="8"/>
-      <path d="M350 130 L465 165 L350 190Z" fill="#ffb94e" stroke="#111" stroke-width="7"/>
-      <path d="M205 108 Q250 75 294 105 L286 145 Q245 126 207 145Z" fill="#c8f169" stroke="#090b10" stroke-width="8"/>
-      <path d="M294 105 Q330 75 365 108 L354 145 Q320 126 286 145Z" fill="#c8f169" stroke="#090b10" stroke-width="8"/>
-      <path d="M286 120 L298 120" stroke="#090b10" stroke-width="9"/>
-      <path d="M218 295 L205 350 M320 300 L334 350" stroke="#ffb94e" stroke-width="11" stroke-linecap="round"/>
-      <path d="M178 210 Q125 175 95 230 Q140 245 185 255" fill="#10131a" stroke="#080a0e" stroke-width="7"/>
-      <text x="70" y="55" fill="#ff9b65" font-size="27" font-weight="900" transform="rotate(-12 70 55)">සුපිරි කපුටා!</text>
-    </svg>
-  </div>
-</section>
-<section id="crew">
-  <div class="head"><div><div class="kicker">අපේ පිස්සු සෙට් එක</div><h2>කපුටු ගැන්සිය 🖤</h2></div><p>එක එක විදිහේ වැඩකාරයෝ හතර දෙනෙක්. හැබැයි කෑම දැක්කම ඔක්කොම එකයි!</p></div>
-  <div class="grid">
-    <article class="card"><div class="art"><svg viewBox="0 0 300 220"><path d="M75 175Q55 95 125 75Q215 50 230 145L205 184Z" fill="#11151b"/><circle cx="155" cy="83" r="55" fill="#171b24"/><path d="M195 85L275 110L195 126Z" fill="#ffb94e"/><path d="M116 34L132 8L151 30L173 6L185 39Z" fill="#c8f169" stroke="#171a20" stroke-width="6"/><circle cx="173" cy="73" r="7" fill="white"/><path d="M125 177L120 205M190 177L198 205" stroke="#ffb94e" stroke-width="8"/></svg></div><h3>සර් කාක්ස්-අ-ලොට්</h3><p>මුළු ගමම තමන්ගේ කියලා හිතාගෙන ඉන්නේ. ඇත්තටම තියෙන්නේ බෝතල් මූඩියක් විතරයි! 😎</p><span class="tag">ලොකු සීන් දාන ලොක්කා</span></article>
-    <article class="card"><div class="art"><svg viewBox="0 0 300 220"><path d="M65 175Q70 90 140 82Q220 70 235 165L205 190Z" fill="#11151b"/><circle cx="150" cy="88" r="57" fill="#202530"/><path d="M195 90L278 116L195 132Z" fill="#ffb94e"/><path d="M112 42L155 0L185 48Z" fill="#ff9b65" stroke="#11151b" stroke-width="6"/><circle cx="136" cy="80" r="8" fill="white"/><circle cx="166" cy="80" r="8" fill="white"/><path d="M130 119Q150 140 175 117" fill="none" stroke="#c8f169" stroke-width="6"/></svg></div><h3>ඩ්‍රාමා බර්ඩ්</h3><p>කෑම එකෙන් පොඩ්ඩක් අඩු වුණත් ලෝකෙම විනාශ වුණා වගේ රඟපානවා. 🎭</p><span class="tag">නාට්‍ය රැජින / රජා</span></article>
-    <article class="card"><div class="art"><svg viewBox="0 0 300 220"><path d="M65 180Q65 95 140 78Q225 65 235 165L205 190Z" fill="#11151b"/><circle cx="150" cy="87" r="57" fill="#171b24"/><path d="M196 92L278 118L196 134Z" fill="#ffb94e"/><circle cx="130" cy="79" r="8" fill="white"/><circle cx="160" cy="79" r="8" fill="white"/><circle cx="80" cy="145" r="23" fill="#c8f169" stroke="#11151b" stroke-width="6"/><text x="80" y="153" text-anchor="middle" font-size="22" font-weight="900" fill="#171a20">$</text></svg></div><h3>කැප්ටන් ෂයිනි</h3><p>දිලිසෙන ඕනෑම දෙයක් මෙයාගේ. ඔයාගේ හැන්දත් පරිස්සම් කරගන්න! 🥄</p><span class="tag">හොරෙන් එකතු කරන කෙනා</span></article>
-    <article class="card"><div class="art"><svg viewBox="0 0 300 220"><path d="M65 180Q65 95 140 78Q225 65 235 165L205 190Z" fill="#11151b"/><circle cx="150" cy="87" r="57" fill="#171b24"/><path d="M196 92L278 118L196 134Z" fill="#ffb94e"/><path d="M110 45L150 5L190 45" fill="#c8f169" stroke="#11151b" stroke-width="6"/><circle cx="130" cy="79" r="8" fill="white"/><circle cx="160" cy="79" r="8" fill="white"/><path d="M130 118Q150 135 172 116" fill="none" stroke="#ff9b65" stroke-width="6"/><path d="M120 185L115 208M195 185L205 208" stroke="#ffb94e" stroke-width="8"/></svg></div><h3>යුමේෂ් (Yumesh)</h3><p>කපුටු සෙට් එකේ යාළුවා! වැඩක් නැති වෙලාවටත් වැඩක් හොයාගෙන කරන සුපිරි පොර. 😂</p><span class="tag">අපේ හොඳම යාළුවා ❤️</span></article>
-  </div>
-</section>
-<div class="quote" id="about"><p>“කෑම තියෙන තැන අපි ඉන්නවා...<br>කෑම නැති තැනත් අපි හොයනවා!”</p><small>— KAPUTI කපුටු සංගමයේ නීතිය 🐦</small></div>
-</main>
-<footer><span>© 2026 KAPUTI | කපුටු සමාජය</span><span>කාක් කාක්! 😂🖤</span></footer>
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#home" class="brand" aria-label="KAPUTI Home">
+        <div class="brand-badge" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"></polygon>
+            <line x1="9" y1="8" x2="9" y2="16"></line>
+            <polyline points="15 8 10 12 15 16"></polyline>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">KAPUTI</span>
+          <span class="brand-tag">Comedy Squad Portal</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#friends" class="nav-link">Friends</a>
+        <a href="#quotes" class="nav-link">Quotes</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#friends" class="btn btn-primary btn-sm">+ Add Friend</a>
+        <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-pill">
+                <span class="pulse-dot"></span>
+                <span>Official Private Squad Archive</span>
+              </div>
+              <h1 class="hero-title">KAPUTI</h1>
+              <p class="hero-subtitle">අපේ සෙට් එකේ පිස්සු වැඩවල නිල වෙබ් අඩවිය</p>
+              <p class="hero-desc sinhala">
+                ආයුබෝවන්! මේක තමයි අපේ සෙට් එකේ හැමෝගෙම අමුතු පුරුදු, ලොකු සීන්, කෑම පෙරේතකම් සහ නොනවතින බැනුම් එකම තැනකට එකතු කරපු නිල විනෝද වෙබ් අඩවිය.
+              </p>
+              <div class="hero-cta-group">
+                <a href="#friends" class="btn btn-primary">සෙට් එක බලන්න ↓</a>
+                <a href="#quotes" class="btn btn-secondary">රන් වදන් බලන්න 💬</a>
+              </div>
+            </div>
+
+            <div class="hero-side">
+              <div class="stats-row" aria-label="Squad Statistics">
+                <div class="stat-box">
+                  <div class="stat-number">6</div>
+                  <div class="stat-label">Friends</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-number">12</div>
+                  <div class="stat-label">Awards</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-number">100%</div>
+                  <div class="stat-label">පිස්සු Level</div>
+                </div>
+              </div>
+
+              <div class="hero-quote-box">
+                <div class="quote-header">
+                  <span class="quote-tag">⚡ සෙට් එකේ අද දවසේ වදන</span>
+                  <button type="button" class="btn btn-ghost btn-sm" id="nextQuoteBtn">↻ Next</button>
+                </div>
+                <p class="hero-quote-text" id="heroQuoteText"></p>
+                <p class="hero-quote-author" id="heroQuoteAuthor"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FRIENDS ===================== -->
+    <section id="friends" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">The Legendary Roster</span>
+            <h2 class="section-title">KAPUTI සෙට් එක 🖤</h2>
+            <p class="section-sub sinhala">එක එක විදිහේ වැඩකාරයෝ හයක්. හැබැයි කෑම දැක්කම ඔක්කොම එකයි!</p>
+          </div>
+        </div>
+
+        <div class="friends-grid">
+
+          <!-- Friend 1 -->
+          <article class="friend-card">
+            <div>
+              <div class="card-top">
+                <div class="avatar-ring"><div class="avatar-fallback">N</div></div>
+                <div class="card-identity">
+                  <div class="card-name-row">
+                    <h3 class="card-name">Nethushi</h3>
+                    <span class="nickname-badge">@Nethu</span>
+                  </div>
+                  <div class="funny-title-badge"></div>
+                </div>
+              </div>
+              <p class="card-description" style="margin-top:1rem;">😂</p>
+              <div class="card-details" style="margin-top:1rem;">
+                <div class="detail-item">
+                  <span class="detail-label">Signature Habits</span>
+                  <span class="detail-value">හේතුවක් නැතුව </span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label"> Awards</span>
+                  <div class="awards-wrap">
+                    <span class="award-chip"></span>
+                    <span class="award-chip"></span>
+                  </div>
+                </div>
+                <div class="special-note-box">.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Friend 2 -->
+          <article class="friend-card">
+            <div>
+              <div class="card-top">
+                <div class="avatar-ring"><div class="avatar-fallback">Y</div></div>
+                <div class="card-identity">
+                  <div class="card-name-row">
+                    <h3 class="card-name">Yashmika</h3>
+                    <span class="nickname-badge">@Yashi</span>
+                  </div>
+                  <div class="funny-title-badge"> කොල්ලා</div>
+                </div>
+              </div>
+              <p class="card-description" style="margin-top:1rem;"></p>
+              <div class="card-details" style="margin-top:1rem;">
+                <div class="detail-item">
+                  <span class="detail-label">Signature Habits</span>
+                  <span class="detail-value">ව/span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Funny Awards</span>
+                  <div class="awards-wrap">
+                    <span class="award-chip">🏆 CEO of Loku Scene</span>
+                    <span class="award-chip">🏆 Grand Announcement Champion</span>
+                  </div>
+                </div>
+                <div class="special-note-box">.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Friend 3 -->
+          <article class="friend-card">
+            <div>
+              <div class="card-top">
+                <div class="avatar-ring"><div class="avatar-fallback">O</div></div>
+                <div class="card-identity">
+                  <div class="card-name-row">
+                    <h3 class="card-name">Osadi</h3>
+                    <span class="nickname-badge">@Osa</span>
+                  </div>
+                  <div class="funny-title-badge">⚡ සෙට් එකේ පෙරේතයා</div>
+                </div>
+              </div>
+              <p class="card-description" style="margin-top:1rem;">Osadi ගැන කතා කරනකොට මුලින්ම මතක් වෙන්නේ කෑම! කොහේ හරි කෑම තියෙනවා කිව්වොත් මෙයාගේ අවධානය එකපාරටම ඒ පැත්තට යනවා. කෑම බෙදන වෙලාවට නම් Osadiගේ speed එක වෙනම level එකක්! 🍕</p>
+              <div class="card-details" style="margin-top:1rem;">
+                <div class="detail-item">
+                  <span class="detail-label">Signature Habits</span>
+                  <span class="detail-value">කෑම සුවඳ ආපු ගමන් අවධානය වෙනස් වීම, කෑම බෙදනකොට ultra-fast speed එක</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Funny Awards</span>
+                  <div class="awards-wrap">
+                    <span class="award-chip">🏆 Fastest Eater Alive</span>
+                    <span class="award-chip">🏆 Master of Snacks</span>
+                  </div>
+                </div>
+                <div class="special-note-box">📝 Osadi ඉන්න තැනක කෑම පිඟානක් තියලා අහක බලන්න එපා!</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Friend 4 -->
+          <article class="friend-card">
+            <div>
+              <div class="card-top">
+                <div class="avatar-ring"><div class="avatar-fallback">E</div></div>
+                <div class="card-identity">
+                  <div class="card-name-row">
+                    <h3 class="card-name">Erangi</h3>
+                    <span class="nickname-badge">@Era</span>
+                  </div>
+                  <div class="funny-title-badge">⚡ පොකට් ස්ටයිල් චරිතය</div>
+                </div>
+              </div>
+              <p class="card-description" style="margin-top:1rem;">Erangi කියන්නේ සෙට් එකේ අනිත් අයටත් අමතක නොවන අමුතු පුරුදු තියෙන කෙනෙක්. විශේෂයෙන් කලිසම ඇතුළට අත දාගෙන ඉන්න එයාගේ අමුතු පුරුද්ද නිසා සෙට් එකේ විහිළුවට නිතරම මාතෘකාවක් වෙනවා.බූට් තියන්න හරි හපනෙක්  😂</p>
+              <div class="card-details" style="margin-top:1rem;">
+                <div class="detail-item">
+                  <span class="detail-label">Signature Habits</span>
+                  <span class="detail-value">කලිසම ඇතුළට අත දාගෙන ඉඳීම</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Funny Awards</span>
+                  <div class="awards-wrap">
+                    <span class="award-chip">🏆 Signature Pose Legend</span>
+                    <span class="award-chip">🏆 Walking Comedy Episode</span>
+                  </div>
+                </div>
+                <div class="special-note-box">📝 කොහේ ගියත් Erangiගේ ඒ signature pose එක නම් වරදින්නේ නැහැ.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Friend 5 -->
+          <article class="friend-card">
+            <div>
+              <div class="card-top">
+                <div class="avatar-ring"><div class="avatar-fallback">M</div></div>
+                <div class="card-identity">
+                  <div class="card-name-row">
+                    <h3 class="card-name">Manuli</h3>
+                    <span class="nickname-badge">@Manu</span>
+                  </div>
+                  <div class="funny-title-badge">⚡ බැනුම් මැෂිම</div>
+                </div>
+              </div>
+              <p class="card-description" style="margin-top:1rem;">Manuli කියන්නේ සෙට් එකේ නිල "බැනුම් මැෂිම". මොන දේ කළත් මොකක් හරි කියලා බයින්න දෙයක් හොයාගන්නවා. කවුරුහරි පොඩි වැරැද්දක් කළත් ඒක අල්ලගෙන දිගටම කියවනවා! 📢</p>
+              <div class="card-details" style="margin-top:1rem;">
+                <div class="detail-item">
+                  <span class="detail-label">Signature Habits</span>
+                  <span class="detail-value">පොඩි වැරැද්දක් අල්ලගෙන දිගටම කියවීම, නිහඬතාවය බිඳිමින් බැනුමක් පටන් ගැනීම</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Funny Awards</span>
+                  <div class="awards-wrap">
+                    <span class="award-chip">🏆 Non-Stop Banum Machine</span>
+                    <span class="award-chip">🏆 Chief Complaint Officer</span>
+                  </div>
+                </div>
+                <div class="special-note-box">📝 Manuli බනින්නේ නැති දවසක් තිබුණොත් සෙට් එකම හිතන්නේ එයාට අසනීපයක් කියලා!</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Friend 6: Shaini -->
+          <article class="friend-card">
+            <div>
+              <div class="card-top">
+                <div class="avatar-ring"><div class="avatar-fallback">S</div></div>
+                <div class="card-identity">
+                  <div class="card-name-row">
+                    <h3 class="card-name">Shaini</h3>
+                    <span class="nickname-badge">@Shai</span>
+                  </div>
+                  <div class="funny-title-badge">⚡ හැමවෙලේම puka දෙන කෙනා</div>
+                </div>
+              </div>
+              <p class="card-description" style="margin-top:1rem;">Shaini කියන්නේ සෙට් එකේ හැමවෙලේම puka දෙන චරිතය! කවුරු මොනවා කිව්වත්, මොන සීන් එකක් වුණත් නොනවත්වා puka dnn නම් Shainiට   🍯</p>
+              <div class="card-details" style="margin-top:1rem;">
+                <div class="detail-item">
+                  <span class="detail-label">Signature Habits</span>
+                  <span class="detail-value">හැමවෙලේම puka දීම, පොඩි දේටත් hota දැමීම</span>
+                </div>
+                <div class="detail-item">
+                  <span class="detail-label">Funny Awards</span>
+                  <div class="awards-wrap">
+                    <span class="award-chip">🏆 24/7 Pani Supplier</span>
+                    <span class="award-chip">🏆 Sweetest Drama Specialist</span>
+                  </div>
+                </div>
+                <div class="special-note-box">📝 Shaini කතා කරනකොට ළඟ ඉන්න අයට puka එන එක sure!</div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== QUOTE BANNER ===================== -->
+    <div class="container">
+      <div class="quote-banner" id="quotes">
+        <p>“කෑම තියෙන තැන අපි ඉන්නවා...<br>කෑම නැති තැනත් අපි හොයනවා!”</p>
+        <small>— KAPUTI කපුටු සංගමයේ නීතිය 🐦</small>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container">
+      <p><strong>KAPUTI</strong> — අපේ සෙට් එකේ පිස්සු වැඩවල නිල වෙබ් අඩවිය</p>
+      <p style="margin-top:0.35rem;">කාක් කාක්! 😂🖤</p>
+    </div>
+  </footer>
+
+  <!-- ===================== JAVASCRIPT ===================== -->
+  <script>
+    (() => {
+      'use strict';
+
+      /* ---- Quotes ---- */
+      const QUOTES = [
+        { text: '"මට බඩගිනි නෑ... හැබැයි ඕකෙන් කෑල්ලක් දෙන්න!"', author: '— Osadi (සෙට් එකේ පෙරේතයා)' },
+        { text: '"මම කලින්ම කිව්වනේ ඕක හරියන්නේ නෑ කියලා! දැන් ඉතින් විඳවපල්ලා!"', author: '— Manuli (බැනුම් මැෂිම)' },
+        { text: '"පොඩ්ඩක් ඉන්න, මේක මගේ style එකට කරන්න ඕන වැඩක්!"', author: '— Yashmika (ලොකු සීන් කොල්ලා)' },
+        { text: '""', author: '— Nethushi ' },
+        { text: '"සාමාන්‍ය විදිහට හිටියොත් කිසි ගතියක් නෑනේ!"', author: '— Erangi (පොකට් ස්ටයිල් චරිතය)' },
+        { text: '"අයියෝ ඔච්චර serious වෙන්න එපා, පොඩ්ඩක් puka වෙන්නකෝ!"', author: '— Shaini (හැමවෙලේම puks දෙන කෙනා)' }
+      ];
+
+      let quoteIdx = 0;
+      const heroQuoteText = document.getElementById('heroQuoteText');
+      const heroQuoteAuthor = document.getElementById('heroQuoteAuthor');
+
+      function renderQuote() {
+        const q = QUOTES[quoteIdx % QUOTES.length];
+        heroQuoteText.textContent = q.text;
+        heroQuoteAuthor.textContent = q.author;
+      }
+
+      document.getElementById('nextQuoteBtn').addEventListener('click', () => {
+        quoteIdx++;
+        renderQuote();
+      });
+
+      /* ---- Mobile menu ---- */
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const navLinks = document.getElementById('navLinks');
+      mobileBtn.addEventListener('click', () => {
+        const open = navLinks.classList.toggle('open');
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      });
+      navLinks.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          navLinks.classList.remove('open');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      /* ---- Init ---- */
+      renderQuote();
+    })();
+  </script>
 </body>
 </html>
